@@ -1,0 +1,1124 @@
+$objPHPExcel = new PHPExcel();
+		
+		$objPHPExcel->getProperties()->setCreator("Jobin Jose");
+		$objPHPExcel->getProperties()->setLastModifiedBy("Jobin Jose");
+		$objPHPExcel->getProperties()->setTitle("Office 2007 XLSX Test Document");
+		$objPHPExcel->getProperties()->setSubject("Office 2007 XLSX Test Document");
+		$objPHPExcel->getProperties()->setDescription("Test document for Office 2007 XLSX, generated using PHPExcel classes.");
+		
+		$objPHPExcel->setActiveSheetIndex(0);
+		
+		$alphabet = range('A', 'Z');
+		$all_columns = array();
+		for($i=0; $i<count($alphabet); $i++){
+			$all_columns[] = range('A', 'Z');
+		}
+		
+       	$system = $new_system->find_by_id(1, "id");
+		$mem_rec = $new_member->find_by_id($content, "id");
+		$img_rec = $new_img->find_by_id($mem_rec->id, "member_id");
+		$img_parent->images_location($img_rec->file_name, $img_rec->large_image_name, $img_rec->small_image_name);
+		$smallImg_2		= $img_parent->small_image_location;
+		
+		$fullname = $mem_rec->firstname." ";
+		$fullname .= ($mem_rec->othernames == "") ? "" : $mem_rec->othernames." ";
+		$fullname .= $mem_rec->lastname;
+		
+		$age_diff = $misceObjs->date_difference($mem_rec->dob);
+		$dob_str = $misceObjs->dateTo_string($mem_rec->dob);
+		$dob = ($mem_rec->dob != "0000-00-00") ? $dob_str[0].". ({$age_diff[0]} years old.)" : "";
+		
+		$baptism = ($mem_rec->dobapt != "0000-00-00") ? "On: ".$dobapt_str[0] : "";
+		$baptism .= (!empty($mem_rec->baptby)) ? " ".$mem_rec->baptby : "";
+		$occup = (!empty($mem_rec->occupation)) ? $mem_rec->occupation : "";
+		
+		$residence = "";
+		if(!empty($mem_rec->residence)){
+			$residence = "Lives in: ".$mem_rec->residence.".";
+		}
+		if(!empty($mem_rec->house_number)){
+			$residence .= " House no.: ".$mem_rec->house_number;
+		}
+		
+		$contact = "";
+		if($mem_rec->contact_number != 0){
+			$contact .= "Number: ";
+			$contact .= "0".$mem_rec->contact_number.".";
+		}
+		if(!empty($mem_rec->email)){
+			$contact .= " ";
+			$contact .= "Email: ";
+			$contact .= $mem_rec->email;
+		}
+		
+		$position = "";
+		if($mem_rec->groups == 1){
+			$all_labels = $new_group_labels->find_all();
+			while($rec_1 = $database->get_objectResults($all_labels)){
+				if($rec_1->status == 1){
+					$grp_name = $new_group_names->findMultiple_by_id($rec_1->id, "label_id");
+					while($rec_2 = $database->get_objectResults($grp_name)){
+						$grp_table = $misceObjs->group_table_names($rec_2->id, $rec_2->name);
+						$sql = " select * from ".$grp_table." where member_id=".$mem_rec->id." ";
+						$query = $database->all_Queries($sql);
+						while($record = $database->get_associativeResults($query)){
+							if(is_numeric($record['member_id'])){
+								$rank_dep = ranks_and_deps($rec_2->id, true);
+								$position .= $rank_dep.", ";
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		$welfare = ($mem_rec->welfare == 1) ? "Yes, Part of Welfare" : "";
+		
+		$parents_details = "";
+		if(!empty($mem_rec->father_alive)){
+			$parents_details .= "Father's Name: ";
+			$parents_details .= $mem_rec->father_alive;
+		}
+		if(!empty($mem_rec->mother_alive)){
+			$parents_details .= " Mother's Name: ";
+			$parents_details .= $mem_rec->mother_alive;
+		}
+		
+		$suffix_1 = ($mem_rec->have_child == 1) ? "" : "ren";
+		$marital_stat = "{$mem_rec->marital_stat} ";
+		$marital_stat .= ($mem_rec->have_child > 0) ? "with: ".$mem_rec->have_child." child{$suffix_1}" : "";
+		
+		$ranks = "";
+		$all_ranks = $new_rank_hldr->findMultiple_by_id($mem_rec->id, "member_id");
+		$ret_num = $database->get_numOFrows($all_ranks);
+		if($ret_num >= 1){
+			while($rec = $database->get_associativeResults($all_ranks)){
+				$rank = $new_rank->find_by_id($rec['rank_id'], "id");
+				$rank_dep = ranks_and_deps($rec['grp_id'], true);
+				$ranks .= $rank->rank." ".$rank_dep.",                          ";
+				
+			}
+		}
+		
+		$date_reg = date("l F d, Y", strtotime($mem_rec->register_date));
+		
+		
+		$org_init = strtoupper($system->org_name).", ".strtoupper($system->div_name);
+		$a_cont = array($org_init, "MEMBERSHIP INFORMATION", "", "Membership ID:", "Name:", "Date Of Birth:", "Baptism Details:", "Nationality:", "Occupation:", "Residence Details:", "Contact Details:", "Groups Affiliated:", "Welfare Status:", "Parents Details:", "Marital Status:", "Positions:", "Date Registered:");
+		
+		$b_cont = array("", "", "", $mem_rec->id, $fullname, $dob, $baptism, $mem_rec->nation, $occup, $residence, $contact, $position, $welfare, $parents_details, $marital_stat, $ranks, $date_reg);
+		
+		$all_rows = array($a_cont, $b_cont);
+		for($i=0; $i<count($all_rows); $i++){
+			for($j=0; $j<count($all_rows[$i]); $j++){
+				$column = $all_columns[$j][$i];
+				$row = $j+1;
+				$cell = $column.$row;
+				$value = $all_rows[$i][$j];
+				$objPHPExcel->getActiveSheet()->SetCellValue($cell, $value);
+				$objPHPExcel->getActiveSheet()->getRowDimension($row)->setRowHeight(25);
+				
+				if($row == 3){
+					$objPHPExcel->getActiveSheet()->getRowDimension($row)->setRowHeight(120);
+				}
+				if($column == "B" && $row == 4){
+					$objPHPExcel->getActiveSheet()->setCellValueExplicit($cell, $value, PHPExcel_Cell_DataType::TYPE_STRING);
+				}
+				
+				echo $row." ";
+				print_r($all_rows[$i][$j]);
+				echo "<br />";
+			}
+			echo "<br />";
+			//echo "<br /><br />";
+		}
+		
+		$styleArray = array('borders'=>array('allborders'=>array('style'=>PHPExcel_Style_Border::BORDER_THIN)));
+		$objPHPExcel->getActiveSheet()->getStyle('A1:B17')->applyFromArray($styleArray);
+		$styleArray['font'] = array('bold'=>true);
+		$objPHPExcel->getActiveSheet()->getStyle('A1:B2')->applyFromArray($styleArray);
+		
+		$objPHPExcel->getActiveSheet()->getColumnDimension('A')->setWidth(25);
+		$objPHPExcel->getActiveSheet()->getColumnDimension('B')->setWidth(60);
+		$objPHPExcel->getActiveSheet()->mergeCells('A1:B1');
+		$objPHPExcel->getActiveSheet()->mergeCells('A2:B2');
+		$objPHPExcel->getActiveSheet()->mergeCells('A3:B3');
+		$objPHPExcel->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
+		$objPHPExcel->getActiveSheet()->getStyle('A2')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
+		$objPHPExcel->getActiveSheet()->getStyle('A3')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
+		
+		$objPHPExcel->getActiveSheet()->setTitle('Simple');
+		
+		$gdImage = imagecreatefromjpeg("../../home/".$smallImg_2);
+		
+		$objDrawing = new PHPExcel_Worksheet_MemoryDrawing();
+		$objDrawing->setName('Sample image');
+		$objDrawing->setDescription('Sample image');
+		$objDrawing->setImageResource($gdImage);
+		$objDrawing->setRenderingFunction(PHPExcel_Worksheet_MemoryDrawing::RENDERING_JPEG);
+		$objDrawing->setMimeType(PHPExcel_Worksheet_MemoryDrawing::MIMETYPE_DEFAULT);
+		$objDrawing->setHeight(150);
+		$objDrawing->setCoordinates('A3');
+		$objDrawing->setWorksheet($objPHPExcel->getActiveSheet());
+		
+		$ohjWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+		$ohjWriter->save(str_replace('.php', '.xlsx', __FILE__));
+            		
+		
+		
+		
+		
+		
+		
+		function remove_by_memberID($table_array, $this_id, $checkAgainst){
+		global $database;
+		global $new_register;
+		global $misceObjs;
+		
+		$dir = $new_register->return_log_path();
+		
+		$CA_size = (count($checkAgainst) >= 1) ? true : false;
+		if(is_array($table_array)){
+			$succ = array();
+			if($CA_size){
+				$opposite_name = array();
+				$opposite_ids = array();
+				for($j=0; $j<count($table_array[1]); $j++){
+					// Get all list that does not reflect in $checkAgainst
+					if(!$misceObjs->val_exist($table_array[1][$j], $checkAgainst)){
+						$opposite_name[] = $table_array[1][$j];
+						$opposite_ids[] = $table_array[0][$j];
+					}
+				}
+			}
+			
+			$these_names = ($CA_size) ? $opposite_name : $table_array[1];
+			$these_ids = ($CA_size) ? $opposite_ids : $table_array[0];
+			//foreach($these_names as $table){
+			for($i=0; $i<count($these_names); $i++){
+				//$sql_1 = "select * from ".$table;
+				$sql_1 = "select * from ".$these_names[$i];
+				$sql_1 .= " where member_id=".$this_id;
+				$query_1 = $database->all_Queries($sql_1);
+				$num = $database->get_numOFrows($query_1);
+				if($num >= 1){
+					//$sql = " delete from ".$table;
+					$sql = " delete from ".$these_names[$i];
+					$sql .= " where member_id=".$this_id." limit 1 ";
+					$database->all_Queries($sql);
+					
+					$grp = member_groupInfo($these_ids[$i]);
+					$grp_name = $misceObjs->group_table_names($grp->id, $grp->name);
+					$arr = array($grp->id, $grp->created_on, $grp_name);
+					$trackingFile_names = $misceObjs->getTracking_regNames($arr);
+					$get_root = $misceObjs->openLog_file("r", $dir[0], $trackingFile_names[0]);
+					$get_state = $misceObjs->openLog_file("r", $dir[0], $trackingFile_names[1]);
+					$index;
+					if($misceObjs->val_exist($this_id, $get_root)){
+						$index = $misceObjs->val_exist;
+						array_splice($get_root, $misceObjs->val_exist, 1);
+						array_splice($get_state, $misceObjs->val_exist, 1);
+					}
+					$misceObjs->log_file("w", $get_root, $dir[1], $trackingFile_names[0], true);
+					$misceObjs->log_file("w", $get_state, $dir[1], $trackingFile_names[1], true);
+					
+					$all_reg = $new_register->find_all();
+					$ret_num = $database->get_numOFrows($all_reg);
+					if($ret_num > 0){
+						while($rec = $database->get_associativeResults($all_reg)){
+							$file_id = $rec["id"].$rec["type_id"];
+							$thisName = $misceObjs->keeping_filename($file_id, $rec["date"], $rec["type_name"], true);
+							$thisTrack = $misceObjs->keeping_filename($file_id, $rec["date"], $rec["type_name"], false);
+							
+							if($misceObjs->fileExists($thisName, $dir[1])){
+								$get_keep = $misceObjs->openLog_file("r", $dir[1], $thisName);
+								$get_track = $misceObjs->openLog_file("r", $dir[1], $thisTrack);
+								array_splice($get_keep, $index, 1);
+								array_splice($get_track, $index, 1);
+								$misceObjs->log_file("w", $get_keep, $dir[1], $thisName, true);
+								$misceObjs->log_file("w", $get_track, $dir[1], $thisTrack, true);
+							}
+						}
+					}
+					
+					if($database->confirm_affectedRow()){
+						$succ[] = 1;
+					}else{
+						$succ[] = 0;
+					}
+				}
+			}
+			
+			return $succ;
+		}
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	if($this->proceed){
+					$this->all_teams[$this->Ttype][$this->Tindex][] = $pizza;
+					$team_index = $this->all_teams[$this->Ttype][$this->Tindex];
+					$currTindex_cnt = count($team_index)-1;
+					if($currTindex_cnt == $currTtype_number){
+						if($this->Tindex+1 < $this->input_controls[$Ttype_pointer]){
+							echo "<br />";
+							echo "Team Type: ".$currTtype_number;
+							echo ", Quant.: ".$this->input_controls[$Ttype_pointer];
+							echo "<br />";
+							echo "Team Index: ".$this->Tindex+1;
+							echo "<br />";
+							print_r($team_index);
+							//echo ", ".$currTindex_cnt;
+							//echo "<br />";
+							//echo $currTtype_number;
+							$this->Tindex+=1;
+						}else{
+							$this->proceed = false;
+							$this->Tindex = 0;
+							$this->Ttype+=1; // Quantity of Teams in each Type
+							$this->process_controls[0][1]+=1; // Number representing each Type
+						}
+					}
+				}else{
+					$this->proceed = false;
+					$this->Tindex = 0;
+					$this->Ttype+=1; // Quantity of Teams in each Type
+					$this->process_controls[0][1]+=1; // Number representing each Type
+				}
+				
+				
+				
+				
+				
+				
+				
+				# Quantity of the team types
+			//$Ttype_pointer = $this->process_controls[0][1]; // A single number
+			//$Ttype_numbers = $this->process_controls[0][0]; // An array of numbers
+			//$currTtype_number = $Ttype_numbers[$Ttype_pointer]; // Selected number from the array above
+			
+			//$Ttype_pointer = $this->input_controls[2];
+			//$Ttype_quant = $this->input_controls[0][$Ttype_pointer];
+			//$Ttype_num = $this->input_controls[1][0][$Ttype_pointer];
+			//$Tindex_num = $this->input_controls[1][1];
+			
+			$Ttype_pointer = $this->input_controls[2][0];
+			$Tquant_pointer = $this->input_controls[2][1];
+			$Tmem_pointer = $this->input_controls[2][2];
+			$Ttype_num = $this->input_controls[1][$Ttype_pointer];
+			$Ttype_quant = $this->input_controls[0][$Ttype_pointer];
+			//echo "<br />Pointer: ";
+			//echo $Tmem_pointer;
+			//echo "<br />";
+			//print_r($this->input_controls[1][0]);
+			if($Ttype_pointer < count($this->input_controls[0])){
+				# MAKE SURE $remaining_num CHECKS ONLY ONCE FOR EACH T-INDEX
+				if($this->proceed){
+					// Add 1 because it begins from index 0 but
+					// our target begins from 1
+					//$Tmem_pointer += 1;
+					if($Tmem_pointer+1 <= $Ttype_num){
+						//print_r($this->input_controls[2]);
+						$this->team_mem[$Tmem_pointer] = $pizza;
+						$this->input_controls[2][2] += 1;
+						/*if($this->input_controls[2][2]+1 > $Ttype_num){
+							$this->input_controls[2][2] = 0;
+						}*/
+					}else{
+						//echo count($this->team_mem);
+						$this->teams_type[$Tquant_pointer] = $this->team_mem;
+						$this->proceed = false;
+						//print_r($this->input_controls[2]);
+						//echo "<br />";
+						//echo count($this->teams_type);
+						//echo $Tquant_pointer+1;
+						if($Tquant_pointer+1 < $Ttype_quant){
+							$this->input_controls[2][1] += 1;
+							$this->team_mem = array();
+							$this->input_controls[2][2] = 0;
+						}else{
+							echo "But me..";
+							$this->all_teams[] = $this->teams_type;
+							$this->team_mem = array();
+							$this->teams_type = array();
+							$this->input_controls[2][2] = 0;
+							$this->input_controls[2][1] = 0;
+							$this->input_controls[2][0] += 1;
+						}
+					}
+				}
+				//$this->process($n, $set_index);
+			}
+			
+			
+			
+			
+					if($Tquant_pointer+1 < $Ttype_quant){
+					//if($Ttype_quant < $Ttype_quant){
+						$this->input_controls[2][3] = 0;
+						$this->team_mem = array();
+						$this->input_controls[2][2] += 1;
+					}else{
+						$this->input_controls[2][3] = 0;
+						$this->team_mem = array();
+						$this->input_controls[2][2] = 0;
+						$this->teams_type = array();
+						
+						if($this->direction == 1){
+							$this->input_controls[2][0] += 1;
+						}else{
+							$this->input_controls[2][0] -= 1;
+						}
+						$this->input_controls[2][1] += 1;
+					}
+					
+					
+					
+					
+					$Ttype_pointer = $this->input_controls[2][0];
+				$Ttype_num = $this->input_controls[1][$Ttype_pointer];
+				if($this->proceed == 0){
+					$remaining_num = count($this->body_indexes)-1;
+					if($remaining_num >= $Ttype_num){
+						$this->proceed = 1;
+					}
+				}
+				$this->process($this_index);
+				
+				array_splice($this->body_indexes, $rand, 1);
+				if($this->process_status == 0){
+					# THIS WHOLE PLACE IS RESET, AND CALL AGAIN FROM THE BEGINNING
+					$this->body_indexes = array();
+					$this->body_indexes = array_keys($this->input_body);
+					$this->all_teams = array();
+					$this->teams_type = array();
+					$this->team_mem = array();
+					if($Ttype_pointer == count($this->input_controls[0])-1){
+						//echo $Ttype_pointer.$Ttype_num;
+						$this->input_controls[2][0] = count($this->input_controls[0]);
+						$this->input_controls[2][0] -= 1;
+						$this->direction = 0;
+					}else{
+						$this->input_controls[2][0] += 1;
+					}
+					$this->input_controls[2][1] = 0;
+					$this->input_controls[2][2] = 0;
+					$this->input_controls[2][3] = 0;
+					$this->process_status = 1;
+					$this->output = array();
+					$this->random_num();
+				}else{
+					$this->random_num();
+				}
+				
+				
+				
+				
+				$Ttype_pointer = $this->input_controls[2][0];
+			$allT_pointer = $this->input_controls[2][1];
+			$Tquant_pointer = $this->input_controls[2][2];
+			$Tmem_pointer = $this->input_controls[2][3];
+			
+			$Ttype_num = $this->input_controls[1][$Ttype_pointer];
+			$Ttype_quant = $this->input_controls[3][$Ttype_pointer];
+				
+			if($this->proceed == 1){
+				$this->team_mem[$Tmem_pointer] = $pizza;
+				$this->teams_type[$Tquant_pointer] = $this->team_mem;
+				$this->all_teams[$allT_pointer] = $this->teams_type;
+				
+				//echo ($Tmem_pointer+1).$Ttype_num;
+				//echo "Mem: ".$Tmem_pointer;
+				//echo " Type: ".$Ttype_num;
+				//echo " Nxt Mem: ".($Tmem_pointer+1);
+				//echo "<br />";
+				if($Tmem_pointer+1 < $Ttype_num){
+					$this->input_controls[2][3] += 1;
+				}else{
+						for($i=0; $i<count($this->teams_type); $i++){
+							$this->output[] = array($Ttype_num, $this->teams_type[$i]);
+						}
+				//echo "Quant Cnt: ".$Tquant_pointer;
+				//echo " Quant Target: ".$Ttype_quant;
+				//echo " Nxt Quant Cnt: ".($Tquant_pointer+1);
+				//echo "<br />";
+					$this->proceed = 0;
+					if($Tquant_pointer+1 < $Ttype_quant){
+					//if($Ttype_quant < $Ttype_quant){
+						$this->input_controls[2][3] = 0;
+						$this->team_mem = array();
+						$this->input_controls[2][2] += 1;
+					}else{
+						$this->input_controls[2][3] = 0;
+						$this->team_mem = array();
+						$this->input_controls[2][2] = 0;
+						$this->teams_type = array();
+						
+						if($this->direction == 1){
+							$this->input_controls[2][0] += 1;
+						}else{
+							$this->input_controls[2][0] -= 1;
+						}
+						$this->input_controls[2][1] += 1;
+					}
+					//print_r($this->teams_type);
+				}
+			}else{
+				$this->process_status = 0;
+			}
+			
+			
+			
+			
+			
+			
+			private function examine_data($n, $wait, $new_total, $old_total){
+			$indexes = array(1, 2, 3);
+			
+			$old_total = $new_total;
+			echo "<br />";
+			echo $n;
+			echo "<br />";
+			echo "Old Total: ".$old_total;
+			echo "<br />";
+			echo "Orig. Total: ".$new_total;
+			echo "<br />";
+			
+			$curr_offset = $this->input_controls[1][$indexes[$n]];
+			$curr_quant = $this->input_controls[3][$indexes[$n]];
+			
+			$currAmount = $curr_offset * $curr_quant;
+			$this_total = $this->input_controls[3][0];
+			//if($wait == 0){
+				$this_total = $this->input_controls[3][0] - $currAmount;
+			//}
+			$nxt_n = $n + 1;
+			echo "Equation: ".$curr_offset;
+			echo " x ".$curr_quant;
+			echo " = ".$currAmount;
+			echo "<br />";
+			echo "Curr Amount: ".$currAmount;
+			echo "<br />";
+			echo "New Total: ".$this_total;
+			echo "<br />";
+			
+			
+			if($nxt_n < count($indexes)){
+				$nxt_offset = $this->input_controls[1][$indexes[$n+1]];
+			
+				$nxtAmount = $this->input_controls[1][$indexes[$n+1]] * $this->input_controls[3][$indexes[$n+1]];
+				if($nxtAmount > $this_total){
+					$remainder = ($new_total % $this->input_controls[1][$indexes[$n+1]]);
+					if($remainder != 0){
+						//echo "eeiiish, trouble..";
+						echo "Next Remainder: ".$remainder;
+						//echo "<br />";
+						//$this->input_controls[3][0] = $this_total + $currAmount;
+						//$leverage = $this->leverage($curr_offset, $nxt_offset, $curr_offset);
+						$leverage = $this->leverage($new_total, $curr_quant, $curr_offset, $nxt_offset);
+						echo print_r($leverage);
+						$new_total = $leverage[0];
+						//$this->input_controls[3][$indexes[$n]] = $curr_quant - $leverage;
+						$this->input_controls[3][$indexes[$n]] = $leverage[1];
+						$this->input_controls[3][0] = $new_total;
+						//$this->input_controls[3][0] = $new_total + $remainder;
+						//$this->input_controls[3][0] = $new_total;
+						//$this->input_controls[3][$indexes[$n]] = ($this->input_controls[3][$indexes[$n]] - $this->input_controls[1][$indexes[$n]]);
+						$nxt_n = $n;
+						$wait = 1;
+					}else{
+						$new_target = $new_total / $this->input_controls[1][$indexes[$n+1]];
+						$this->input_controls[3][$indexes[$n+1]] = $new_target;
+					}
+				}else{
+					$new_total = $this_total;
+					$this->input_controls[3][0] = $new_total;
+					$wait = 0;
+				}
+			}
+			
+			//if($n < count($indexes)-1){
+			if($n < 2){
+			//if($wait == 0){
+				$this->examine_data($nxt_n, $wait, $new_total, $old_total);
+			}
+		}
+		
+		
+		
+		
+		$this_index;
+				if($n == 0){
+					$val = $get_currOrder[$n];
+					$this_index = $n;
+					$n += 1;
+				}else{
+					if($val[0] > $get_currOrder[$n][0]){
+						$val = $get_currOrder[$n];
+						$this_index = $n;
+					}else{
+						if($val[0] == $get_currOrder[$n][0]){
+							if($val[1] > $get_currOrder[$n][1]){
+								$val = $get_currOrder[$n];
+								$this_index = $n;
+							}else{
+								$this_index = $n-1;
+							}
+						}else{
+							$val = $get_currOrder[$n];
+							$this_index = $n;
+						}
+					}
+					$n += 1;
+				}
+			
+				if($n == count($get_currOrder)){
+					$this->output[] = $all_output[$val[1]];
+					array_splice($get_currOrder, $this_index, 1);
+					$n = 0;
+				}
+				
+				//if($n < count($all_output)){
+				//if($n < 5086){
+				if($n < 0){
+					$this->sortIndexes_byVal($n, $val, $get_currOrder, $all_output);
+				}
+				
+				
+				
+			
+			if($n[3] < count($this->teams_type)){
+			//if($n[3] < 2){
+				$sub_size = count($this->teams_type[$n[3]][$n[2]]);
+				//$content_1 = $this->teams_type[$this->swap_indexes[0]][$this->swap_indexes[1]][$this->swap_indexes[2]][1][1][1];
+				$content_1 = $this->teams_type[$each_swap_i[0]][$each_swap_i[1]][$each_swap_i[2]][1][1][1];
+				$content_2 = $this->teams_type[$n[3]][$n[2]][$n[0]][1][1][1];
+				
+				$result[] = 1;
+				$compare = 0;
+				
+					$merged = array_merge($content_1, $content_2);
+					$matched_elem = $this->compare_contents(array(1, 0), $merged, array());
+					if(count($matched_elem) > 1){
+						$result = array();
+					/*print_r($content_1);
+					print_r($content_2);
+					print_r($matched_elem);
+				echo "<br />";
+				echo "<br />";*/
+					}
+					
+				/*if(count($content_1) > count($content_2)){
+					$smallest_num = count($content_2);
+					$big_cont = $content_1;
+					$small_cont = $content_2;
+				}
+				if(count($content_2) > count($content_1)){
+					$content_1 = $this->teams_type[$n[3]][$n[2]][$n[0]][1][1][1];
+					$content_2 = $this->teams_type[$this->swap_indexes[0]][$this->swap_indexes[1]][$this->swap_indexes[2]][1][1][1];
+					
+					$smallest_num = count($content_2);
+					$big_cont = $content_1;
+					$small_cont = $content_2;
+				}
+				$this_num = count($content_2);
+				//$this_num = count($content_1)/2;
+				//$this_num = $this_num * 2;
+				$result = $new_methods->compare_contents(0, $content_1, $content_2, array());
+				if(count($content_1) == count($content_2)){
+						if(count($result) < $this_num){
+						//if($this_num < count($result)){
+					$compare = 1;
+					$result = array();
+						}
+				}else{
+						//if(count($result) < $this_num){
+						if($this_num < count($result)){
+					$compare = 1;
+					$result = array();
+						}
+					}*/
+				//echo "<br />";
+				//echo "Count: ".$n[0];
+				//echo "<br />";
+				//echo "Ttype: ".$n[1];
+				//echo "<br />";
+				//echo "Sub Size: ".$sub_size;
+				//echo "<br />";
+				//echo "Sub: ".$n[2];
+				//echo "<br />";
+				//echo "Top: ".$n[3];
+				//echo "<br /><br />";
+				
+				$n[0] += 1;
+				if(count($result) == 0 || $each_swap_i[0] == $n[3]){
+				//if(count($result) == 0 || $compare == 1 && count($result) < $smallest_num){
+					$n[2] += 1;
+					$n[0] = 0;
+					if($n[2] >= count($this->teams_type[$n[3]])){
+						$n[2] = 0;
+						$n[3] += 1;
+						if($n[3] < count($this->teams_type)){
+							$Ttype_num = $this->teams_type[$n[3]][$n[2]][$n[0]][0];
+							$n[1] = $Ttype_num;
+						}
+					}
+				}else{
+					if($n[0] >= $n[1]){
+						$n[0] -= 1;
+						$replacement = $this->teams_type[$n[3]][$n[2]][$n[0]][1][1][1];
+						$this->teams_type[$n[3]][$n[2]][$n[0]][1][1][1] = $content_1;
+						//$this->teams_type[$this->swap_indexes[0]][$this->swap_indexes[1]][$this->swap_indexes[2]][1][1][1] = $replacement;
+						$this->teams_type[$each_swap_i[0]][$each_swap_i[1]][$each_swap_i[2]][1][1][1] = $replacement;
+					/*echo $n[0];
+					echo ": ";
+						print_r($content_1);
+						print_r($replacement);
+						echo "<br />";*/
+						return array($content_1, $replacement);
+					}
+				}
+				return $this->swap_elements($n, $each_swap_i);
+			}
+		
+
+
+
+for($i=0; $i<count($dir_paths_2[$on]); $i++){
+							$open_dir = $misceObjs->openJSON_file("", $dir_paths_2[$on][$i], true);
+							if($misceObjs->fileExists($file_name, $dir_paths_1[$on][$i])){
+								$misceObjs->remove_file($file_name, $dir_paths_1[$on][$i]);
+							}
+							if($misceObjs->getJSON_assocContent($open_dir, array(3, ""), $path_arr)){
+								$open_dir = $misceObjs->getJSON_assocContent($open_dir, array(0, ""), $path_arr);
+								$open_dir = $misceObjs->openJSON_file($open_dir, $dir, false);
+							}
+						}
+
+
+
+$open_dir = $misceObjs->openJSON_file("", $dir_paths_2[$on], true);
+						if($misceObjs->fileExists($file_name, $dir_paths_1[$on])){
+							$misceObjs->remove_file($file_name, $dir_paths_1[$on]);
+						}
+						if($misceObjs->getJSON_assocContent($open_dir, array(3, ""), $path_arr)){
+							$open_dir = $misceObjs->getJSON_assocContent($open_dir, array(0, ""), $path_arr);
+							$open_dir = $misceObjs->openJSON_file($open_dir, $dir_paths[$on], false);
+						}						
+			
+			
+			
+			
+			
+			var all_members = $('#all-attendance #attendance-members #wrap-list input');
+		all_members.prop('checked', this.checked);
+		//$("#all-attendance #list-search").focus();
+				
+		var table_id = $(".sel-tab").attr("grpid");
+		var table_name = $(".sel-tab").attr("id");
+		var track = $("#all-attendance li#clear-tools-3 input").prop("checked");
+		var action = [];
+		
+		if($(this).prop("checked")){
+			$("#notes-container").css("display", "block");
+				
+			// If was not empty before thicking for All.
+			var att_status = (window.attendees_ids.length == 0) ? true:false;
+					
+			for(var i=0; i<window.absentees_ids.length; i++){
+				window.attendees_ids[window.attendees_ids.length] = window.absentees_ids[i];
+			}
+			window.absentees_ids.length = 0;
+			
+			var cookieData = {main_menu:window.main_menu, sub_menu:window.sub_menu};
+			if(!make_cookie(cookieData, mode="check")){
+				make_cookie(cookieData, mode="set");
+			}
+			
+			if(att_status){
+				window.make_page = true;
+				window.note_mode = "new";
+			}else{
+				window.note_mode = "update";
+				window.make_page = false;
+			}
+			window.unmake_page = false;
+					
+			action[0] = window.make_page;
+			action[1] = window.unmake_page;
+			action[2] = window.attendees_ids; // Attendees
+			action[3] = ""; // Absentees
+		
+		}else{
+			for(var i=0; i<window.attendees_ids.length; i++){
+				window.absentees_ids[window.absentees_ids.length] = window.attendees_ids[i];
+			}
+			window.attendees_ids.length = 0;
+		
+			window.note_mode = "remove";
+			$("#notes-container").css("display", "none");
+			$("#notes-container span textarea").val("");
+			notes_manager(window.note_mode, window.type_name, window.type_id, "", "");
+			
+			window.make_page = false;
+			window.unmake_page = true;
+			
+			action[0] = window.make_page; // Make page
+			action[1] = window.unmake_page;
+			action[2] = ""; // Attendees
+			action[3] = window.absentees_ids; // Absentees
+		}
+		
+		window.attendees_num = window.attendees_ids.length;
+		window.absentees_num = window.absentees_ids.length;
+		
+		$('#att strong').text(window.attendees_num);
+		$('#abs strong').text(window.absentees_num);
+			
+		window.type_name = table_name;
+		window.type_id = table_id;
+		
+		action[4] = table_id; // Table ID
+		action[5] = table_name; // Table Name
+		action[6] = (track) ? 1 : 0;
+		//console.log(action);
+		sendAtt_request(action, "new_page");
+		//$("#list-search").focus();
+			
+			
+			
+			var action = [];
+			if($(this).prop("checked")){
+				$("#notes-container").css("display", "block");
+				
+				// Subtract from absentees
+				for(var i=0; i<window.absentees_ids.length; i++){
+					if($(this).val() == window.absentees_ids[i]){
+						window.absentees_ids.splice(i, 1);
+					}
+				}
+				
+				// Add to attendees
+				window.attendees_ids[window.attendees_ids.length] = $(this).val();
+				
+				// If in the middle of adding, save tabs location into cookie
+				var cookieData = {main_menu:window.main_menu, sub_menu:window.sub_menu};
+				if(window.attendees_ids.length == 1){
+					window.make_page = true;
+					
+					window.note_mode = "new";
+					
+					// Only set if it isn't already set
+					if(!make_cookie(cookieData, "check")){
+						make_cookie(cookieData, "set");
+					}
+				}else{
+					window.note_mode = "update";
+					window.make_page = false;
+				}
+				window.unmake_page = false;
+				
+				action[0] = window.make_page;
+				action[1] = window.unmake_page;
+				action[2] = window.attendees_ids; // Attendees
+				action[3] = (window.absentees_ids.length != 0 ) ? window.absentees_ids : ""; // Absentees
+			}else{
+				// Bring back to absentees
+				window.absentees_ids[window.absentees_ids.length] = $(this).val();
+				
+				// Subtract from attendees
+				for(var i=0; i<window.attendees_ids.length; i++){
+					if($(this).val() == window.attendees_ids[i]){
+						window.attendees_ids.splice(i, 1);
+					}
+				}
+				
+				if(window.attendees_ids.length == 0){
+					action[2] = ""; // Attendees
+					window.unmake_page = true;
+					
+					window.note_mode = "remove";
+					notes_manager(window.note_mode, window.type_name, window.type_id, "", "");
+					
+					$("#notes-container span textarea").val("");
+					$("#notes-container").css("display", "none");
+				}else{
+					action[2] = window.attendees_ids; // Attendees
+					window.note_mode = "update";
+					window.unmake_page = false;
+				}
+				window.make_page = false;
+				
+				action[0] = window.make_page;
+				action[1] = window.unmake_page;
+				//action[2] = window.attendees_ids; // Attendees
+				action[3] = window.absentees_ids; // Absentees
+			}
+			//$('#debug').text(window.attentees_ids+"	=> "+window.absentees_ids);
+			window.attendees_num = window.attendees_ids.length;
+			window.absentees_num = window.absentees_ids.length;
+			
+			check_uncheck_all();
+			
+			$('#att strong').text(window.attendees_num);
+			$('#abs strong').text(window.absentees_num);
+			
+			window.type_name = table_name;
+			window.type_id = table_id;
+			
+			action[4] = table_id; // Table ID
+			action[5] = table_name; // Table Name
+			action[6] = (track) ? 1 : 0;
+			//console.log("Type ID: "+table_id+", Type Name: "+table_name);
+			//console.log(action);
+			sendAtt_request(action, "new_page");
+			//$("#list-search").focus();
+			
+			
+			
+			
+			// Table ID & Name
+		$table_id = $attendance[4];
+		$table_name = $attendance[5];
+		// Current Date
+		$timestamp = strftime("%Y-%m-%d", $misceObjs->nowDt_InUnixTS(time()));
+		$new_register->type_id = $table_id;
+		$new_register->type_name = $table_name;
+		$new_register->date = $timestamp;
+		$new_register->state = $attendance[6];
+		
+		$dir = $new_register->return_log_path();
+		
+		$grp = member_groupInfo($table_id);
+		
+		$now = time();
+		$page_id;
+		
+		$U = $new_member->find_by_id($new_session->user_id, "id");
+		$file_name = "{$U->id}.txt";
+		$content = $U->full_name_1()." ";
+		
+		// Request to make page
+		if($attendance[0] === "true"){
+			// Clear all cookie before begin a new record
+			if(isset($_COOKIE['keep-log'])){
+				setcookie("keep-log", "", $now - 3600, "/");
+			}
+			if(isset($_COOKIE['page-active'])){
+				setcookie("page-active", "", $now - 3600, "/");
+			}
+			
+			
+			$new_register->create(false);
+			if($new_register::$mysql_call){
+				$page_id = $new_register::$new_id;
+				$file_id = $page_id.$table_id;
+				$thisName = $misceObjs->keeping_filename($file_id, $timestamp, $table_name, true);
+				$thisTrack = $misceObjs->keeping_filename($file_id, $timestamp, $table_name, false);
+				
+				// Feeds update below
+				$new_session->current_id($page_id);
+				
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&	PLACED HERE FOR TRACKING	&&&&&&&&&	//
+				$tracking = $new_tracking->find_by_id(1, "id");
+				$tracking->type_id = $page_id;
+				$tracking->type_name = $new_register->requestTable_name();
+				$tracking->update("id", false);
+				
+				$grp_name = $misceObjs->group_table_names($grp->id, $grp->name);
+				$arr = array($grp->id, $grp->created_on, $grp_name);
+				$trackingFile_names = $misceObjs->getTracking_regNames($arr);
+				$get_root = $misceObjs->openLog_file("r", $dir[0], $trackingFile_names[0]);
+				
+				$root_ids = array();
+				for($i=0; $i<count($get_root); $i++){
+					$root_ids[] = 0;
+				}
+				// Corresponding file for root in keeping
+				// First set each index to 0 'for absent'
+				$misceObjs->log_file("w", $root_ids, $dir[1], $thisName, true);
+				$misceObjs->log_file("w", $root_ids, $dir[1], $thisTrack, true);
+				
+				$id_set = $misceObjs->openLog_file("r", $dir[1], $thisName);
+				//$track_set = $misceObjs->openLog_file("r", $dir[1], $thisTrack);
+				foreach($attendance[2] as $each_id){
+					if($misceObjs->val_exist($each_id, $get_root)){
+						// Then set attendees to 1
+						$id_set[$misceObjs->valIn_arr] = 1;
+						$off_tracked[] = $each_id;
+						//$track_set[$misceObjs->valIn_arr] = 0;
+					}
+				}
+				$misceObjs->log_file("w", $id_set, $dir[1], $thisName, true);
+				//$misceObjs->log_file("w", $track_set, $dir[1], $thisTrack, true);
+				
+				
+				$t_vals = array($attendance[6], $page_id, 0);
+				$t_names = array($trackingFile_names[3], $trackingFile_names[4]);
+				$rt_and_others = array($trackingFile_names[0], $trackingFile_names[1], $trackingFile_names[2]);
+				$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+				activity_tracker($arr, 0);
+				activity_tracker($arr, 2);
+				
+				// The member is no more backsliding, clear previous miss
+				for($i=0; $i<count($off_tracked); $i++){
+					$t_vals = array($attendance[6], $page_id, $off_tracked[$i]);
+					$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+					activity_tracker($arr, 3);
+				}
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				
+				// When the page is reloaded, don't reset
+				setcookie("page-active", $page_id, $now + (86400 * 30), "/");
+				
+				// ***	KEEPING LOG	***	//
+				$content .= "created a new register for ";
+				$content .= "{$grp->name} on ";
+				$content .= date("Y-m-d")." at ".date("h:ia");
+				
+				$misceObjs->combine_messages(successANDfailed_messages("New Attendance was registered successfully.", ""));
+			}
+		}else{
+			// Over one. It's already saved, just save.
+			// $new_session->current_id is fed here from all_attendance.php
+			$page = $new_register->find_by_id($new_session->current_id, "id");
+			$page_id = $page->id;
+			$file_id = $page->id.$table_id;
+			$thisName = $misceObjs->keeping_filename($file_id, $page->date, $table_name, true);
+			$thisTrack = $misceObjs->keeping_filename($file_id, $page->date, $table_name, false);
+			
+			$grp_name = $misceObjs->group_table_names($grp->id, $grp->name);
+			$arr = array($grp->id, $grp->created_on, $grp_name);
+			$trackingFile_names = $misceObjs->getTracking_regNames($arr);
+			
+			// If the request to remove the page was false.
+			// It means we're in the NEW or thicking one-by-one mode
+			if($attendance[1] == "false"){
+				$page->state = $attendance[6]; // 1 track, 0 don't track
+				$page->update("id", false);
+				
+				// Then update. The list number is still beyond 1
+				
+				// New members that do not reflect in old att. reg., fix.
+				remove_by_memberID_2($attendance[2], 1);
+				
+				$get_root = $misceObjs->openLog_file("r", $dir[0], $trackingFile_names[0]);
+				$id_set = $misceObjs->openLog_file("r", $dir[1], $thisName);
+				$track_set = $misceObjs->openLog_file("r", $dir[1], $thisTrack);
+				
+				$on_tracked = array();
+				// Absentees
+				if($attendance[3] != ""){
+					foreach($attendance[3] as $each_id){
+						if($misceObjs->val_exist($each_id, $get_root)){
+							$id_set[$misceObjs->valIn_arr] = 0;
+							$on_tracked[] = $each_id;
+						}
+					}
+					$misceObjs->log_file("w", $id_set, $dir[1], $thisName, true);
+				}
+				// Attendees
+				foreach($attendance[2] as $each_id){
+					if($misceObjs->val_exist($each_id, $get_root)){
+						$id_set[$misceObjs->valIn_arr] = 1;
+						//$track_set[$misceObjs->valIn_arr] = 0;
+						$off_tracked[] = $each_id;
+					}
+				}
+				$misceObjs->log_file("w", $id_set, $dir[1], $thisName, true);
+				//$misceObjs->log_file("w", $track_set, $dir[1], $thisTrack, true);
+				
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&	PLACED HERE FOR TRACKING	&&&&&&&&&	//
+				$t_vals = array($attendance[6], $page_id, 0);
+				$t_names = array($trackingFile_names[3], $trackingFile_names[4]);
+				$rt_and_others = array($trackingFile_names[0], $trackingFile_names[1], $trackingFile_names[2]);
+				$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+				activity_tracker($arr, 0);
+				activity_tracker($arr, 2);
+				
+				// The member is no more backsliding, clear previous miss
+				for($i=0; $i<count($off_tracked); $i++){
+					$t_vals = array($attendance[6], $page_id, $off_tracked[$i]);
+					$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+					activity_tracker($arr, 3);
+				}
+				if(count($on_tracked) > 0){
+					for($i=0; $i<count($on_tracked); $i++){
+						$t_vals = array($attendance[6], $page_id, $on_tracked[$i]);
+						$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+						activity_tracker($arr, 4);
+					}
+				}
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				
+				
+			
+				if(!isset($_COOKIE['keep-log'])){
+					setcookie("keep-log", "now", $now + (86400 * 30), "/");
+					// ***	KEEPING LOG	***	//
+					$get_dtStr = $misceObjs->dateTo_string($page->date);
+					$content .= "updated {$grp->name}'s ";
+					$content .= "register list of ";
+					$content .= $get_dtStr[0].", on ";
+					$content .= date("Y-m-d")." at ".date("h:ia");
+				}
+				
+			// Remove page
+			}else{
+				if(isset($_COOKIE['keep-log'])){
+					setcookie("keep-log", "", $now - 3600, "/");
+					setcookie("page-active", "", $now - 3600, "/");
+				}
+				if(isset($_COOKIE['page-active'])){
+					setcookie("page-active", "", $now - 3600, "/");
+				}
+				
+				// Clear corresponding notes
+				removeFileName_byID_1(1, $page_id);
+				
+				if($misceObjs->fileExists($thisName, $dir[1])){
+					$misceObjs->remove_file($thisName, $dir[1]);
+					$misceObjs->remove_file($thisTrack, $dir[1]);
+				}
+				
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&	PLACED HERE FOR TRACKING	&&&&&&&&&	//
+				$t_vals = array($attendance[6], $page_id);
+				$t_names = array($trackingFile_names[3], $trackingFile_names[4]);
+				$rt_and_others = array($trackingFile_names[0], $trackingFile_names[1], $trackingFile_names[2]);
+				$arr = array($t_vals, $t_names, $dir, $rt_and_others);
+				activity_tracker($arr, 1);
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				//	&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&	//
+				
+				
+				$misceObjs->combine_messages(successANDfailed_messages("An Attendance register was taken off. It cannot be traced!.", ""));
+				
+				// ***	KEEPING LOG	***	//
+				$get_dtStr = $misceObjs->dateTo_string($page->date);
+				$content .= "unselected members in {$grp->name}'s list of ";
+				$content .= $get_dtStr[0]." until list was empty , on ";
+				$content .= date("Y-m-d")." at ".date("h:ia");
+				$content .= ". (Will exist no more.)";
+				$misceObjs->combine_messages(successANDfailed_messages("Changes to the Attendance register was successful.", ""));
+				
+				$new_register->delete($page_id, "id", false, false);
+			}
+		}
+		
+		$misceObjs->combine_messages(successANDfailed_messages("This process was successful.", ""));
+		$new_session->message($misceObjs->combine_all_messages);
+		$misceObjs->log_file("a", $content, "track", $file_name, false);
+		
+		$other_info = array($new_register->requestTable_name(), $page_id);
+		$each_mem[]["other_info"] = $other_info;
+		//$each_mem[]["debug"] = $this_arr;

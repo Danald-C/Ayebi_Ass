@@ -1,0 +1,205 @@
+@charset "utf-8";
+/* CSS Document */
+
+#all-content article#programs{
+	margin: 20px;
+	}
+article#programs div.all-prog-desc{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+
+article#programs div#prog-set input[type=text]{
+	font-size: .8em;
+	width: 320px;
+	padding: 5px 10px;
+	}
+article#programs div#prog-set div#universal-tabs{
+	margin: 0;
+	border: 1px solid #ccc;
+	}
+article#programs div#prog-set ul#universal-data{
+	margin: 0;
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(4),
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5){
+	margin-bottom: 15px;
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section{
+	margin-bottom: 15px;
+	border: 2px solid #3399ff;
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section ul:hover{
+	//background-color: rgba(242, 255, 205, .4);
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section ul:nth-of-type(2) li:nth-child(2) a{
+	display: block;
+	color: #444;
+	padding: 5px;
+	margin-bottom: 5px;
+	text-decoration: none;
+	border: 1px solid rgb(242, 215, 205);
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section ul:nth-of-type(2) li:nth-child(2) a.selected,
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section ul:nth-of-type(2) li:nth-child(2) a:hover{
+	background-color: rgba(242, 255, 205, .4);
+	}
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(5) section ul:nth-of-type(3) li:nth-child(2) span{
+	display: block;
+	background-color: rgba(242, 255, 205, .4);
+	color: #444;
+	padding: 5px;
+	margin-bottom: 10px;
+	border: 1px solid rgb(242, 215, 205);
+	}
+
+/*nth-of-type because the div elements with class all-prog-desc aren't the only children, they have siblings*/ 
+article#programs div.all-prog-desc:nth-of-type(1) span.theme-change,
+article#programs div#prog-set li.universal-data div#day-theme span.theme-change{
+/*article#programs div.all-prog-desc:first-child span.theme-change,
+article#programs div#prog-set li.universal-data div#day-theme span.theme-change{*/
+	display: none;
+	}
+article#programs div#prog-set li.universal-data div#day-theme span.theme-change{
+	//border: 1px solid red;
+	}
+article#programs div#prog-set li.universal-data div#day-theme a,
+article#programs div#prog-set li.universal-data div#day-theme span.theme-name{
+	display: inline-block;
+	padding: 10px;
+	}
+
+article#programs div#prog-set li.universal-data div.misc-info{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+article#programs div#prog-set li.universal-data div.misc-info:nth-of-type(3){
+	background-color: rgba(0, 0, 0, 0.05);
+	}
+article#programs div#prog-set li.universal-data div.misc-info:nth-of-type(3) div{
+	display: none;
+	}
+article#programs div#prog-set li.universal-data div.misc-info  div:nth-child(2) span{
+	display: block;
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+article#programs div#prog-set li.universal-data div.misc-info select{
+	display: inline-block;
+	font-size: 1em;
+	background-color: rgba(242, 255, 205, .4);
+	width: 150px;
+	height: 50px;
+	padding: 5px;
+	//border: 1px solid #eee;
+	border: 1px solid rgb(242, 215, 205);
+	cursor: pointer;
+	}
+
+article#programs div#prog-set li.universal-data div.prog-sections:nth-of-type(6){
+	display: none;
+	}
+article#programs div#prog-set li.universal-data div.prog-sections label{
+	line-height: 50px;
+	margin-right: 10px;
+	padding: 15px 10px;
+	border: 1px solid green;
+	cursor: pointer;
+	}
+article#programs div#prog-set li.universal-data div.prog-sections label:hover,
+article#programs div#prog-set li.universal-data div.prog-sections label.selected{
+	background-color: rgba(0, 0, 0, 0.05);
+	}
+article#programs div#prog-set li.universal-data div.prog-sections div#prog-comp-show li{
+	float: left;
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+
+article#programs div#first-screen-new label{
+	margin-right: 15px;
+	cursor: pointer;
+	}
+article#programs div h3{
+	//border: 1px solid red;
+	margin: 0;
+	}
+article#programs div#first-screen-new,
+article#programs div#first-screen-old{
+	padding: 15px;
+	border: 1px solid #ccc;
+	}
+article#programs div#first-screen-new input{
+	font-size: 1.1em;
+	padding: 10px;
+	}
+article#programs p#prog-caution{
+	display: none;
+	color: #C00;
+	}
+article#programs div#first-screen-old li:nth-child(1) a{
+	display: none;
+	}
+
+
+article#programs ul#this-prog li#prog-info,
+article#programs ul#this-prog li#cell-info,
+article#programs ul#this-prog li#add-mem-data,
+article#programs ul#this-prog li#mem-list{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+article#programs ul#this-prog li#prog-info ul div{
+	//border: 1px solid green;
+	}
+/*article#programs ul#this-prog li:nth-child(1) ul:nth-of-type(2) a,
+article#programs ul#this-prog li:nth-child(1) ul:nth-of-type(2) span{*/
+article#programs ul#this-prog li#prog-info div a.activate-cell,
+article#programs ul#this-prog li#prog-info div span{
+	float: left;
+	display: inline-block;
+	border: 1px solid #ccc;
+	}
+article#programs ul#this-prog li#prog-info div span{
+	//width: 170px;
+	margin: 0;
+	width: 290px;
+	padding: 10px;
+	}
+/*article#programs ul#this-prog li#prog-info ul span p:nth-child(2){
+	width: 170px;
+	}*/
+article#programs ul#this-prog li#prog-info div span ul.cell-data{
+	//border: 1px solid red;
+	}
+article#programs ul#this-prog li#prog-info div span ul.cell-data li{
+	float: left;
+	}
+article#programs ul#this-prog li#prog-info div span ul.cell-data li p{
+	margin: 0;
+	}
+article#programs ul#this-prog li#prog-info div span ul.cell-data li:nth-child(2) a{
+	color: #ff0000;
+	padding: 5px;
+	border: 1px solid #ff0000;
+	text-decoration: none;
+	}
+/*article#programs ul#this-prog li:nth-child(1) ul:nth-of-type(2) a{*/
+article#programs ul#this-prog li#prog-info div a.activate-cell{
+	background-color: rgba(0, 0, 0, 0.05);
+	display: inline-block;
+	height: 30px;
+	padding: 15px;
+	}
+article#programs ul#this-prog li#prog-info div a.activate-cell:hover,
+article#programs ul#this-prog li#prog-info div a.activate-cell.selected{
+	background-color: rgb(0, 128, 43, 0.5);
+	}
+	
+article#programs ul#this-prog li#add-mem-data li input{
+	font-size: .8em;
+	width: 320px;
+	padding: 5px 10px;
+	}

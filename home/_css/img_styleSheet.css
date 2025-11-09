@@ -1,0 +1,87 @@
+@charset "utf-8";
+/* CSS Document */
+
+div#img_info{
+	position: fixed;
+	top: 0;
+	left: 0;
+	background: rgba(255, 255, 255, .8);
+	width: 763px;
+	margin: 0 auto;
+	padding: 5px 10px;
+	z-index: 500;
+	}
+div#img_info h3{
+	background: #000;
+	color: #fff;
+	padding: 5px 10px;
+	}
+div#img_info h3,
+div#img_info p{
+	font-size: .8em;
+	margin: 5px;
+	}
+div#large_image{
+	position: relative;
+	margin: 0 auto;
+	border: 2px solid #4CAF50;
+	}
+div#large_image img{
+	}
+/*Select on image guide*/
+div#large_image span{
+	position: absolute;
+	top: 0;
+	left: 50px;
+	/*Top, Left controlled by javascript*/
+	/*Width, Height controlled by PHP*/
+	width: 300px;
+	height: 300px;
+	display: none;
+	background: rgba(255, 255, 255, .3);
+	}
+input[type=submit].save_smallImg{
+	margin: 35px auto 0 35%;
+	cursor: pointer;
+	}
+div#img_proceedORdecline{
+	position: absolute;
+	top: 0;
+	left: 15%;
+	//width: 600px;
+	padding: 20px;
+	//border: 2px solid red;
+	z-index: 3;
+	}
+div#img_proceedORdecline a,
+.save_smallImg{
+	display: inline-block;
+	background: #fff;
+	width: 200px;
+	padding: 15px;
+	text-decoration: none;
+	text-align: center;
+	transition: 0.4s ease-out;
+	}
+div#img_proceedORdecline a:first-child{
+	color: #C00;
+	margin-right: 15px;
+	border: 2px solid #C00;
+	}
+div#img_proceedORdecline a:first-child:hover{
+	background: #C00;
+	color: #fff;
+	//border: 2px solid #fff;
+	}
+div#img_proceedORdecline a:last-child,
+.save_smallImg{
+	color: #4CAF50;
+	margin-left: 15px;
+	border: 2px solid #4CAF50;
+	}
+div#img_proceedORdecline a:last-child:hover,
+.save_smallImg:hover{
+	background: #4CAF50;
+	color: #fff;
+	//border: 2px solid #fff;
+	}

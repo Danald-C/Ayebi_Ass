@@ -1,0 +1,28 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*section#birthdays div#birthday div#mnth-tabs{
+	background-color: rgba(0, 0, 0, 0.05);
+	}
+section#birthdays div#birthday div#mnth-tabs a{
+	display: inline-block;
+	color: #444;
+	padding: 10px 15px;
+	text-decoration: none;
+	transition: .6s;
+	}
+section#birthdays div#birthday div#mnth-tabs a.selected{
+	background-color: #fff;
+	}
+section#birthdays div#birthday ul#mnth-data li.mnth-data{
+	display: none;
+	}*/
+
+div#system-info{
+	padding: 10px;
+	border: 1px solid #444;
+	}
+div#system-info ul#sys-info li{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}

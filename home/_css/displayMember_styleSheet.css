@@ -1,0 +1,204 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+#all-content div{
+	//width: 900px;
+	}
+#all-content div ul{
+	//list-style: none;
+	}
+
+#all-content ul#changeInfo{
+	display: inline-block;
+	//float: left;
+	margin: 15px;
+	padding: 8px;
+	border: 1px solid #ccc;
+	}
+#all-content ul#changeInfo li{
+	position: relative;
+	float: left;
+	margin-right: 50px;
+	}
+
+
+
+#get_thisMember{
+	height: 250px;
+	margin: 0 15px;
+	overflow: auto;
+	}
+#get_thisMember ul{
+	//background: brown;
+	
+	}
+
+
+
+div#custom_checkbox{
+	display: none;
+	}
+/*The Edit/Change & Remove tooltips stylesheet*/
+.optional div.group_checkbox{
+	position: absolute;
+	right: 0;
+	display: none;
+	width: 130px;
+	height: 50px;
+	}
+.optional:hover > div.group_checkbox{
+	display: inline-block;
+	}
+.optional .checkbox_container{
+	position: relative;
+	float: right;
+	width: 40px;
+	height: 40px;
+	cursor: pointer;	
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	}
+.optional .checkbox_container:first-child{
+	margin-left: 40px;
+	}
+.optional .checkbox_container .tooltip_text{
+	position: absolute;
+	top: -70px;
+	left: 50%;
+	width: 120px;
+	background-color: #000;
+	color: #fff;
+	padding: 10px;
+	text-align: center;
+	border-radius: 10px;
+	visibility: hidden;
+	z-index: 1;
+	margin-left: -75px;
+
+	opacity: 0;
+	transition: opacity 1s;
+	}
+.optional .checkbox_container .tooltip_text:after{
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -5px;
+	border-width: 8px;
+	border-style: solid;
+	border-color: #555 transparent transparent transparent;
+	}
+.optional .checkbox_container:hover .tooltip_text{
+	visibility: visible;
+	opacity: 1;
+	}
+.optional .checkbox_container input{
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	opacity: 1;
+	cursor: pointer;
+	}
+.optional .checkbox_container:hover input ~ .checkbox_checkmark{
+	background-color: #666;
+	}
+.optional .checkbox_container input:checked ~ .checkbox_checkmark{
+	//background-color: #2196F3;
+	background-color: #666;
+	}
+.optional .checkbox_container .checkbox_checkmark:after{
+	content: "";
+	position: absolute;
+	display: none;
+	}
+.optional .checkbox_container .checkbox_checkmark:after{
+	right: 15px;
+	top: 5px;
+	width: 10px;
+	height: 20px;
+	border: solid white;
+	border-width: 0 3px 3px 0;
+	-webkit-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	transform: rotate(45deg);
+	}
+.optional .checkbox_container{
+	position: relative;
+	float: right;
+	width: 40px;
+	height: 40px;
+	cursor: pointer;	
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	}
+.optional .checkbox_container:first-child{
+	margin-left: 40px;
+	}
+
+.optional .checkbox_checkmark{
+	position: absolute;
+	top: 0;
+	right: 0;
+	background-color: #ddd;
+	height: 45px;
+	width: 45px;
+	border-radius: 10px;
+	}
+.optional input:checked ~ .checkbox_checkmark:after{
+	display: block;
+	}
+
+
+
+/*#search-member{
+	margin: 20px;
+	}
+#search-member input{
+	width: 220px;
+	margin-left: 10px;
+	}
+#search-member input:first-child{
+	margin-left: 0;
+	}*/
+	
+	
+	
+
+ul#show-info li{
+	//border: 1px solid red;
+	}
+ul#show-info div{
+	//display: none;
+	padding: 15px;
+	}
+ul#show-info div.cap{
+	//float: left;
+	width: 300px;
+	background: #7B798F;
+	color: #fff;
+	}
+ul#show-info div.info{
+	//float: left;
+	//width: 400px;
+	text-align: center;
+	}
+
+
+
+
+#bottom-links{
+	padding: 30px;
+	}
+#bottom-links a{
+	display: inline-block;
+	margin-right: 150px;
+	}
+#bottom-links a:last-child{
+	//float: right;
+	margin-right: 0;
+	}

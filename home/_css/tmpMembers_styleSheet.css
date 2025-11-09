@@ -1,0 +1,90 @@
+@charset "utf-8";
+/* CSS Document */
+
+section#tmp-mem-exist{
+	position: fixed;
+	top: 300px;
+	right: 200px;
+	display: none;
+	padding: 10px;
+	background: rgba(0, 0, 0, .7);
+	border: 1px solid #000;
+	}
+section#tmp-mem-exist a{
+	margin-right: 10px;
+	}
+section#tmp-mem-exist ul{
+	height: 250px;
+	overflow: scroll;
+	}
+section#tmp-mem-exist li:first-child h3{
+	font-size: 1.2em;
+	}
+section#tmp-mem-exist li{
+	color: #fff;
+	margin: 15px 0;
+	}
+section#tmp-mem-container{
+	margin: 0 20px 20px 20px;
+	//padding: 10px;
+	}
+section#tmp-mem-container ul#interactivity{
+	display: none;
+	}
+section#tmp-mem-container p,
+div#add-tmp-mem,
+ul#existing-tmp-mems{
+	padding: 10px;
+	border: 1px groove #444;
+	}
+div#add-tmp-mem input{
+	width: 200px;
+	}
+div#add-tmp-mem input,
+div#add-tmp-mem textarea,
+div#add-tmp-mem select{
+	padding: 10px;
+	border: 1px solid #aaaaaa;
+	font-size: 1em;
+	margin-left: 15px;
+	}
+
+section#tmp-mem-container ul#categories li.cat ul{
+	float: left;
+	}
+
+section#tmp-mem-container ul#categories li#cat-content ul.all-mnths li#mem-tmp-info{
+	//display: block;
+	padding: 10px;
+	//border: 1px solid red;
+	}
+section#tmp-mem-container ul#categories li#cat-content li{
+	padding: 0;
+	}
+section#tmp-mem-container ul#categories li#cat-content ul.cont-div-parent{
+	margin-bottom: 5px;
+	padding: 10px;
+	}
+section#tmp-mem-container ul#categories li#cat-content li.cont-div{
+	float: left;
+	padding: 10px;
+	//display: inline-block;
+	//margin-bottom: 15px;
+	border: 1px solid #444;
+	}
+section#tmp-mem-container ul#categories li#cat-content li.cont-div:nth-child(2){
+	width: 664px;
+	}
+section#tmp-mem-container ul#categories li#cat-content li.cont-div:nth-child(2) span{
+	display: inline-block;
+	padding: 10px;
+	margin-right: 10px;
+	border: 1px solid #ccc;
+	}
+section#tmp-mem-container ul#categories li#cat-content li.cont-div:nth-child(2) li{
+	float: none;
+	padding: 10px;
+	}
+section#tmp-mem-container ul#categories li#cat-content li.cont-div:nth-child(2) a{
+	margin-right: 10px;
+	}

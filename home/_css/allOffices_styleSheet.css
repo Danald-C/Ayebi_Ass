@@ -1,0 +1,28 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+
+#all-content .rank-create{
+	}
+#all-content article#ranks-cont{
+	margin: 20px;
+	}
+#all-content .rank-create li{
+	float: left;
+	width: 230px;
+	margin-bottom: 15px;
+	padding: 10px;
+	border: 1px solid #444;
+	}
+/*#all-content #department{
+	border: 1px solid #444;
+	}
+#all-content #department li{
+	float: left;
+	}*/
+	
+article#ranks-cont form #caution{
+	display: none;
+	color: red;
+	}

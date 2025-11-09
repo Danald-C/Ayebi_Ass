@@ -1,0 +1,225 @@
+	// AJAX HTTP REQUEST
+	/*function get_list(tbl_name, arr, attendees){
+		// attendees is not sent out. It's passed & received right here!
+		var postData = {tbl_name: tbl_name, arrList: arr};
+		$.ajax({
+			url: "../core/ajax/async_request_9.php",
+			type: "POST",
+			data: postData,
+			dataType : "json",
+			beforeSend: function() {
+				//$("#content-attendance #message").text("Loading Wait..");
+				message_div(duration=false);
+			},
+			success: successFn,
+			error: errorFn,
+			
+			// code to run regardless of success or failure
+			complete: function( xhr, status ) {
+				//console.log("The request is complete!");
+			}
+		});
+		
+		function successFn(result) {
+			//console.log(window.attendees_ids);
+			//window.total_num = window.attendees_ids.length;
+			window.absentees_ids.length = 0;
+			window.total_num = window.absentees_ids.length;
+			if(attendees !== null){
+				window.attendees_ids = attendees;
+				window.attendees_num = attendees.length;
+			}else{
+				window.attendees_ids.length = 0;
+				window.attendees_num = 0;
+			}
+			$('li.list-number:nth-child(1) strong').text(window.total_num);
+			$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+			$('li.list-number:nth-child(3) strong').text(window.total_num);
+			//window.absentees_ids.length = 0;
+			
+			window.temp_data[window.temp_data.length] = result.data;
+			
+			var view_options = [];
+			view_options[0] = false; // Make a search.
+			view_options[1] = ""; // Type of search
+			view_options[2] = ""; // Search term
+			view_options[3] = true; // Get list returned
+			//show_list_1(result.data, view_options);
+			display_list(result.data, view_options);
+			
+			var absentees_num;
+			if(attendees !== null){
+				//console.log(window.absentees_ids);
+				check_against();
+				absentees_num = window.absentees_ids.length;
+			}else{
+				absentees_num = window.total_num
+			}
+			
+			// window.total_num is set in show_list_1()
+			$('li.list-number:nth-child(1) strong').text(window.total_num);
+			$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+			$('li.list-number:nth-child(3) strong').text(absentees_num);
+		
+			$("#content-attendance #list-search").keyup(function(){
+				view_options[0] = true; // Make a search.
+				view_options[1] = "name"; // Type of search
+				view_options[2] = $(this).val(); // Search term
+				view_options[3] = false; // Get list returned
+				//show_list_1(result.data, view_options);
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				// Clear text-box icon
+				if($(this).val() == ""){
+					$("div.allMem_funcs li#clear-tools-1 a").css("display", "none");
+				}else{
+					$("div.allMem_funcs li#clear-tools-1 a").css("display", "inline-block");
+				}
+			});
+			$("#age-from, #age-to").keyup(function(){
+				view_options[0] = true; // Make a search.
+				view_options[1] = "age"; // Type of search
+				view_options[2] = age_range(); // Search term
+				view_options[3] = false; // Get list returned
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$("div.allMem_funcs li#clear-tools-1 a").css("display", "inline-block");
+			}).change(function(){
+				view_options[0] = true; // Make a search.
+				view_options[1] = "age"; // Type of search
+				view_options[2] = age_range(); // Search term
+				view_options[3] = false; // Get list returned
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$("div.allMem_funcs li#clear-tools-1 a").css("display", "inline-block");
+			});
+			$("#list-id").keyup(function(){
+				view_options[0] = true; // Make a search.
+				view_options[1] = "id"; // Type of search
+				view_options[2] = $(this).val(); // Search term
+				view_options[3] = false; // Get list returned
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$("div.allMem_funcs li#clear-tools-1 a").css("display", "inline-block");
+			}).change(function(){
+				view_options[0] = true; // Make a search.
+				view_options[1] = "id"; // Type of search
+				view_options[2] = $(this).val(); // Search term
+				view_options[3] = false; // Get list returned
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$("div.allMem_funcs li#clear-tools-1 a").css("display", "inline-block");
+			});
+			
+			$("div.allMem_funcs li#clear-tools-1 a").click(function(){
+				$("#content-attendance #list-search").val("").focus();
+				$("#age-from, #age-to").val("");
+				
+				var view_options = [];
+				view_options[0] = false; // Make a search.
+				view_options[1] = ""; // Type of search
+				view_options[2] = ""; // Search term
+				view_options[3] = false; // Get list returned
+				display_list(result.data, view_options);
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$(this).css("display", "none");
+				
+				return false;
+			});
+			
+			// Check or Uncheck All
+			$("div.allMem_funcs li#clear-tools-2 input").change(function(){
+				$('#attendance-members #wrap-list input').prop('checked', this.checked);
+				$("#content-attendance #list-search").focus();
+			
+				window.note_index[0] = 0;
+				window.note_index[1] = 1;
+				
+				var table = $("#content-attendance .list_members.selected").attr("id");
+				var action = [];
+				
+				if($(this).prop("checked")){
+					$("#attendance-notes p").css("display", "none");
+					$("#attendance-notes div").css("display", "block");
+				
+					// True: empty, False: not empty.
+					var att_status = (window.attendees_ids.length == 0) ? true:false;
+					
+					for(var i=0; i<window.absentees_ids.length; i++){
+						window.attendees_ids[window.attendees_ids.length] = window.absentees_ids[i];
+					}
+					window.absentees_ids.length = 0;
+					
+					// If in the middle adding, save tabs location into cookie
+					var cookieData = {main_menu:window.main_menu, sub_menu:window.sub_menu};
+					if(window.attendees_ids.length == 1 || att_status){
+						window.make_page = true;
+						window.note_mode = "new";
+						
+						make_cookie(cookieData, mode="set");
+					}else{
+						window.note_mode = "update";
+						window.make_page = false;
+					}
+					window.unmake_page = false;
+					
+					var view_options = [];
+					action[0] = window.make_page;
+					action[1] = window.unmake_page;
+					action[2] = window.attendees_ids; // Attendees
+					action[3] = (window.absentees_ids.length != 0 ) ? window.absentees_ids : ""; // Absentee s
+				}else{
+					
+					for(var i=0; i<window.attendees_ids.length; i++){
+						window.absentees_ids[window.absentees_ids.length] = window.attendees_ids[i];
+					}
+					window.attendees_ids.length = 0;
+				
+					//window.unmake_page = (window.attendees_ids.length == 0 ) ? true : false;
+					if(window.attendees_ids.length == 0 ){
+						window.note_mode = "remove";
+						window.unmake_page = true;
+						$("#attendance-notes p, #attendance-notes div, #attendance-notes div button").css("display", "none");
+					
+						var type_name = window.temp_data[1][0];
+						var type_id = window.temp_data[1][1];
+						notes_manager(window.note_mode, type_name, type_id, content="", output="");
+					}else{
+						window.note_mode = "update";
+						window.unmake_page = false;
+					}
+					window.make_page = false;
+					
+					var view_options = [];
+					action[0] = window.make_page; // Make page
+					action[1] = window.unmake_page;
+					action[2] = window.attendees_ids; // Attendees
+					action[3] = (window.absentees_ids.length != 0 ) ? window.absentees_ids : ""; // Absentee s
+				}
+				window.attendees_num = window.attendees_ids.length;
+				window.absentees_num = window.absentees_ids.length;
+				
+				$('li.list-number:nth-child(2) strong').text(window.attendees_num);
+				$('li.list-number:nth-child(3) strong').text(window.absentees_num);
+			
+				action[4] = table; // Table
+				sendAtt_request(action, mode="new_page");
+			});
+			
+			// Keep the check/Uncheck All box checked when all are selected
+			if(window.attendees_ids.length == window.total_num && window.absentees_ids.length == 0){
+				$("div.allMem_funcs li#clear-tools-2 input").attr("checked", "checked");
+			}
+			
+		}
+		
+		function errorFn(xhr, status, strErr) {
+			//console.log("Attendance List Error!");
+		}
+	}*/

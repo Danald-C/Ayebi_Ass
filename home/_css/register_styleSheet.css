@@ -1,0 +1,32 @@
+@charset "utf-8";
+/* CSS Document */
+
+#content-register h3{
+	margin: 0 15px;
+	padding: 0;
+	}
+#register-by{
+	background: #7B798F;
+	margin: 15px;
+	padding: 10px 20px;
+	}
+#register-by a{
+	display: inline-block;
+	color: #fff;
+	margin-right: 50px;
+	}
+#register-by a:last-child{
+	margin-right: 0;
+	}
+	
+/*	EACH LINK INSIDE MINISTRIES, GROUPS & CELLS*/
+/*#register-by ~ div a{
+	margin-right: 50px;
+	padding: 10px 15px;
+	}*/
+	
+#show-list{
+	height: 300px;
+	margin: 0 20px;
+	overflow: auto;
+	}

@@ -1,0 +1,71 @@
+@charset "utf-8";
+/* CSS Document */
+
+#all-content strong#total-inactive{
+	float: right;
+	margin-right: 15px;
+	padding: 8px 15px;
+	border: 1px solid #999;
+	}
+
+ul.mem-controls-3 li#mem-status span{
+	display: inline-block;
+	margin-right: 5px;
+	padding: 5px;
+	border: 2px solid #fff;
+	}
+ul.mem-controls-3 li#mem-status span:hover{
+	border: 2px solid #00802b;
+	}
+ul.mem-controls-3 li#mem-status span.selected{
+	border: 2px solid #00802b;
+	}
+ul.mem-controls-3 li#mem-status a{
+	display: block;
+	padding: 20px;
+	border-radius: 50%;
+	}
+ul.mem-controls-3 li#mem-status span:nth-child(1) a{
+	background-color: orange;
+	}
+ul.mem-controls-3 li#mem-status span:nth-child(2) a{
+	background-color: #000;
+	}
+
+#all-content .mem-controls-3:nth-child(3){
+	display: none;
+	}
+#all-content ul.mem-controls-3{
+	padding: 10px;
+	margin: 0 15px;
+	border: 1px solid #ccc;
+	}
+#all-content ul.mem-controls-3 li{
+	position: relative;
+	display: inline-block;
+	margin-right: 20px;
+	}
+	
+#all-content div#inactive-members ul{
+	padding: 10px 0;
+	//background-color: #eee;
+	}
+#all-content div#inactive-members li{
+	float: left;
+	background-color: #fff;
+	width: 775px;
+	margin: 15px 10px;
+	border: 1px solid #444;
+	}
+#all-content div#inactive-members li div{
+	float: left;
+	margin-right: 15px;
+	}
+#all-content div#inactive-members li div.user-controls{
+	float: left;
+	background-color: #eee;
+	}
+#all-content div#inactive-members li div.user-controls span{
+	display: block;
+	margin: 20px 10px 0 10px;
+	}

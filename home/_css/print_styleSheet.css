@@ -1,0 +1,13 @@
+@charset "utf-8";
+/* CSS Document */
+
+#print-reg{
+	//background: red;
+	}
+#general_Lname{
+	height: 300px;
+	}
+#suggested_Lname,
+#general_Lname{
+	overflow: auto;
+	}

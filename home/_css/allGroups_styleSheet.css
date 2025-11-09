@@ -1,0 +1,78 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+#all-content{
+	//width: 900px;
+	}
+	
+#all-content form#new-group{
+	margin: 20px;
+	padding: 10px;
+	}
+div#grp-txt-box{
+	padding: 10px;
+	border: 2px solid #eee;
+	margin-bottom: 15px;
+	}
+div#grp-txt-box input[type=text]{
+	width: 300px;
+	}
+div#grp-txt-box input[type=number]{
+	width: 150px;
+	}
+div#grp-txt-box a{
+	display: none;
+	}
+div#generate-forms{
+	padding: 10px;
+	border: 2px solid #eee;
+	margin-bottom: 15px;
+	}
+#new-grp-btn, #add-grp-btn{
+	display: none;
+	}
+
+
+#all-content #groups-container{
+	height: 0px;
+	border: 1px solid #444;
+	}
+#all-content form#old-group{
+	margin: 20px;
+	padding: 10px;
+	}
+article{
+	//border: 1px solid blue;
+	}
+#groups-controls{
+	}
+#groups-controls li{
+	display: inline-block;
+	//border: 1px solid;
+	}
+#groups-controls li a{
+	display: inline-block;
+	margin-right: 15px;
+	padding: 10px 20px;
+	}
+form#old-group div#list-groups{
+	width: 700px;
+	margin: 20px auto;
+	padding: 10px;
+	}
+form#old-group div#caution{
+	display: none;
+	color: red;
+	}
+form#old-group ul.bottom-controls{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+form#old-group ul.bottom-controls li{
+	display: inline-block;
+	margin-right: 10px;
+	}
+form#old-group ul.bottom-controls input[type=text]{
+	width: 300px;
+	}

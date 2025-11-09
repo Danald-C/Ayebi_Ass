@@ -1,0 +1,81 @@
+@charset "utf-8";
+/* CSS Document */
+
+#all-content div#show-users ul{
+	padding: 10px 0;
+	background-color: #eee;
+	}
+#all-content div#show-users li.user{
+	float: left;
+	background-color: #fff;
+	width: 775px;
+	margin: 15px 10px;
+	border: 1px solid #444;
+	}
+#all-content div#show-users li.user div{
+	float: left;
+	margin-right: 15px;
+	//border-right: 1px solid #444;
+	}
+#all-content div#show-users li.user:last-child{
+	//margin-bottom: 0;
+	}
+#all-content div#show-users li.user a.user-controls{
+	float: left;
+	//display: inline-block;
+	background-color: #eee;
+	font-size: 1.1em;
+	width: 100px;
+	margin: 15px 10px 15px 0;
+	//padding: 43px 15px;
+	padding: 20px 15px;
+	text-align: center;
+	//border: 1px solid red;
+	}
+	
+#all-content div#show-users li.user div.user-controls{
+	float: right;
+	//display: inline-block;
+	//padding: 20px;
+	border: 1px solid red;
+	}
+#all-content div#show-users li.user div.user-controls label{
+	margin-top: 50px;
+	}
+
+
+
+
+
+#all-content{
+	}
+#all-content div#view-as-text{
+	display: none;
+	}
+#all-content #user-history,
+#all-content #log-funcs{
+	margin: 20px;
+	padding: 10px;
+	border: 1px solid #444;
+	}
+#all-content #user-history li{
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+#all-content #user-history li:hover{
+	background-color: rgba(0, 0, 0, .1);
+	cursor: pointer;
+	}
+#all-content #log-funcs{
+	}
+#all-content #log-funcs a{
+	display: inline-block;
+	color: #444;
+	margin: 0 20px 0 0;
+	padding: 10px 20px;
+	border: 2px dotted #444;
+	}
+#all-content #log-funcs a:hover{
+	color: #990;
+	border: 2px dotted #990;
+	}

@@ -1,0 +1,310 @@
+$sql_1 = " select * from relationships where member_id='{$member}' and family_id='{$on_id}' limit 1 ";
+		//$query_1 = mysql_query($sql_1);
+		//$rec_exist_1 = mysql_fetch_assoc($query_1);
+		$rec_exist_1 = $new_relationship::find_by_sql($sql_1);
+		$rec_exist_1 =  !empty($rec_exist_1) ? array_shift($rec_exist_1) : false;
+		
+		$sql_2 = " select * from relationships where member_id='{$on_id}' and family_id='{$member}' limit 1 ";
+		//$query_2 = mysql_query($sql_2);
+		//$rec_exist_2 = mysql_fetch_assoc($query_2);
+		$rec_exist_2 = $new_relationship::find_by_sql($sql_2);
+		$rec_exist_2 =  !empty($rec_exist_2) ? array_shift($rec_exist_2) : false;
+		
+		$thisId;
+		$one = false;
+		$two = false;
+		if(is_numeric($rec_exist_1->rel_id)){
+			$thisId = $rec_exist_1->rel_id;
+			$two = false;
+			$one = true;
+			//echo "From the First: ".$thisId;
+		}elseif(is_numeric($rec_exist_2->rel_id)){
+			$thisId = $rec_exist_2->rel_id;
+			$one = false;
+			$two = true;
+			//echo "From the Second: ".$thisId;
+		}
+		
+			$this_obj;
+			if(is_numeric($thisId) && $one){
+				$this_obj = $rec_exist_1;
+				$this_obj->member_id = $member;
+				$this_obj->family_id = $on_id;
+				$this_obj->type_1 = $value;
+				$this_obj->type_2 = "";
+			}elseif(is_numeric($thisId) && $two){
+				$this_obj = $rec_exist_2;
+				$this_obj->member_id = $on_id;
+				$this_obj->family_id = $member;
+				$this_obj->type_1 = "";
+				$this_obj->type_2 = $value;
+			}else{
+				$this_obj = $new_relationship;
+				$this_obj->member_id = $member;
+				$this_obj->family_id = $on_id;
+				$this_obj->type_1 = $value;
+				$this_obj->type_2 = "";
+			}
+    
+    
+    
+
+$ul = "<select onChange=\"change_relation(this.value, {$record['id']}, {$member}, {$insert})\" class=\"relation\" name=\"cellGroup\" style=\"cursor: pointer;\">";
+				
+		$types = array("Husband", "Wife", "Son", "Daughter", "Father", "Mother", "Grandfather", "Grandmother", "Brother", "Sister", "Uncle", "Aunty", "Nephew", "Niece");
+		//$ul .= "<option>Relationship Type:</option>";
+		if($member == $record_exist['member_id'] && $record['id'] == $record_exist['family_id']){
+			$ul .= "<option value=\"{$record_exist['family_type']}\">".$record_exist['family_type']."</option>";
+			$sel_type = $record_exist['family_type'];
+		}else{
+			$ul .= "<option>Relationship Type:</option>";
+		}
+		foreach($types as $type){
+			if(!empty($sel_type) && $type == $sel_type){
+				//$ul .= "<option value=\"\"></option>";
+			}else{
+				$ul .= "<option value=\"{$type}\">".$type."</option>";
+			}
+		}
+		
+		/*$ul .= "<option value=\"Husband\">Husband</option>";
+		$ul .= "<option value=\"Wife\">Wife</option>";
+		$ul .= "<option value=\"Son\">Son</option>";
+		$ul .= "<option value=\"Daughter\">Daughter</option>";
+		$ul .= "<option value=\"Father\">Father</option>";
+		$ul .= "<option value=\"Mother\">Mother</option>";
+		$ul .= "<option value=\"Grandfather\">Grandfather</option>";
+		$ul .= "<option value=\"Grandmother\">Grandmother</option>";
+		$ul .= "<option value=\"Uncle\">Uncle</option>";
+		$ul .= "<option value=\"Aunty\">Aunty</option>";
+		$ul .= "<option value=\"Nephew\">Nephew</option>";
+		$ul .= "<option value=\"Niece\">Niece</option>";*/
+		$ul .= "<option value=\"none\">None</option>";
+		$ul .= "</select>";
+    
+    
+                    
+                    
+$fieldArray = array("fname", "onames", "lname", "gender", "dob", "dobapt", "baptby", "nationality", "occupation", "residence", "houseNum", "contactNum", "email", "ministry", "cellGroup", "groups", "welfare", "title", "Falive", "Malive", "maritalStat", "havechild");
+	$table_fields = $new_member::$members_table_fields;
+	if(isset($_REQUEST['registerForm'])){
+		// Check out for ministries
+		$associations = array();
+		$yes_min = 0;
+		for($i=1; $i<=6; $i++){
+			if(!empty($_POST['ministry_'.$i])){
+				$associations[$i] = $_POST['ministry_'.$i];
+				$yes_min = 1;
+			}
+			//echo @$_POST['ministry_'.$i]."<br />";
+		}
+		
+		// $table_fields begins from id (A), whereas posted values begins from fname (B)
+		// For index of B to match index of A, B must always go back to catch-up with A.
+		$add_new = $new_member;
+		for($i=0; $i<count($table_fields); $i++){
+			$add_new->$table_fields[$i] = @$_POST[$fieldArray[$i-1]];
+			if($fieldArray[$i-1] == "ministry"){
+				$add_new->$table_fields[$i] = $yes_min;
+			}
+			if($fieldArray[$i-1] == "groups"){
+				if(!empty($_POST[$fieldArray[$i-1]])){
+					$add_new->$table_fields[$i] = $_POST[$fieldArray[$i-1]];
+				}else{
+					$add_new->$table_fields[$i] = 0;
+				}
+			}
+			if($fieldArray[$i-1] == "nationality"){
+				if(@$_POST[$fieldArray[$i-1]] == 1){
+					if($table_fields[$i] == "nation"){
+						$add_new->$table_fields[$i] = $_POST["Nname"];
+					}else{
+						//echo "Name was not entered..";
+					}
+				}else{
+					if($table_fields[$i] == "nation"){
+						$add_new->$table_fields[$i] = "Ghana";
+					}
+				}
+			}
+			if($fieldArray[$i-1] == "Falive"){
+				if(@$_POST[$fieldArray[$i-1]] == 1){
+					if($table_fields[$i] == "father_alive"){
+						$add_new->$table_fields[$i] = $_POST["Fname"];
+					}
+				}else{
+					if($table_fields[$i] == "father_alive"){
+						$add_new->$table_fields[$i] = "";
+					}
+				}
+			}
+			if($fieldArray[$i-1] == "Malive"){
+				if(@$_POST[$fieldArray[$i-1]] == 1){
+					if($table_fields[$i] == "mother_alive"){
+						$add_new->$table_fields[$i] = $_POST["Mname"];
+					}
+				}else{
+					if($table_fields[$i] == "mother_alive"){
+						$add_new->$table_fields[$i] = "";
+					}
+				}
+			}
+			if($fieldArray[$i-1] == "havechild"){
+				if(@$_POST[$fieldArray[$i-1]] == 1){
+					if($table_fields[$i] == "have_child"){
+						$add_new->$table_fields[$i] = $_POST["HCnum"];
+					}
+				}else{
+					if($table_fields[$i] == "have_child"){
+						$add_new->$table_fields[$i] = "";
+					}
+				}
+			}
+			if($table_fields[$i] == "registered_by"){
+				$add_new->$table_fields[$i] = $new_session->user_id;
+			}
+			if($table_fields[$i] == "register_date"){
+				$add_new->$table_fields[$i] = strftime("%Y-%m-%d", time());
+			}
+			//echo $table_fields[$i]." ".$new_member->$table_fields[$i];
+		}
+		$add_new->status = 1;
+		
+		$associations[] = group_tables($add_new->groups);
+		$new_session->multiple_values($associations);
+		
+		if(isset($_REQUEST['suggested_lname'])){
+			$new_session->get_relation($_POST['suggested_lname']);
+		}
+		if($add_new->add_member()){
+			// ***	KEEPING LOG	***	??
+			$thisMem = $new_member->find_by_id($new_session->user_id, $field_name="id");
+			$newMem = $new_member->find_by_id($add_new->inserted_memberID, $field_name="id");
+			
+			$file_name = "{$thisMem->id}.txt";
+			$content = "{$thisMem->full_name()} added a new member called ";
+			$content .= "{$newMem->full_name()} on ";
+			$content .= date("Y-m-d")." at ".date("h:ia");
+			$misceObjs->log_file($mode="a", $content, $directory="track", $file_name);
+			
+			redirect_to($_SERVER['PHP_SELF']."?{$proceedTo_img}");
+		}
+	}
+	
+	
+	
+	
+
+	
+
+$fieldArray = array("fname", "lname", "gender", "dob", "dobapt", "baptby", "residence", "houseNum", "contactNum", "email", "ministry", "cellGroup", "welfare", "title", "maritalStat");
+	 $dbField_arr = array("firstname", "lastname", "gender", "dob", "dobapt", "baptby", "residence", "house_number", "contact_number", "email", "ministry", 'cell_group', "welfare", "title", "marital_stat");
+	//$table_fields = $new_member::$members_table_fields;
+	if(isset($_REQUEST['change_now'])){
+		// Check out for ministries
+		$associations = array();
+		$yes_min = 0;
+		for($i=0; $i<10; $i++){
+			if(!empty($_POST['ministry_'.$i])){
+				$associations[] = $_POST['ministry_'.$i];
+				$yes_min = 1;
+				//echo @$_POST['ministry_'.$i]."<br />";
+			}
+		}
+		// This update query because, update on object below don't always work.
+		$sql = " update members set ministry={$yes_min} where id={$on_id} ";
+		$database->all_Queries($sql);
+		
+		for($i=0; $i<count($dbField_arr); $i++){
+			if(!empty($change->$dbField_arr[$i]) && @$_POST[$fieldArray[$i]] == ""){
+				// Do nothing.
+			}else{
+				$change->$dbField_arr[$i] = @$_POST[$fieldArray[$i]];
+			}
+		}
+		
+		if(!empty($_POST['onames'])){
+			$change->othernames = $_POST["onames"];
+		}
+		if(!empty($_POST["groups"])){
+			$change->groups = $_POST["groups"];
+		}else{
+			$change->groups = 0;
+		}
+		if($_POST["nationality"] == 1){
+			if($_POST["Nname"] != ""){
+				$change->nation = $_POST["Nname"];
+			}
+		}else{
+			$change->nation = "Ghana";
+		}
+		if(!empty($_POST['occupation'])){
+			$change->occupation = $_POST["occupation"];
+		}
+		if($_POST["Falive"] == 1){
+			if($_POST["Fname"] != ""){
+				$change->father_alive = $_POST["Fname"];
+			}
+		}else{
+			$change->father_alive = "";
+		}
+		if($_POST["Malive"] == 1){
+			if($_POST["Mname"] != ""){
+				$change->mother_alive = $_POST["Mname"];
+			}
+		}else{
+			$change->mother_alive = "";
+		}
+		if($_POST["havechild"] == 1){
+			if($_POST["HCnum"] != ""){
+				$change->have_child = $_POST["HCnum"];
+			}
+		}else{
+			$change->have_child = "";
+		}
+		
+		if($change->groups != 0){
+			$associations[] = group_tables($change->groups);
+		}
+		// The update values returned must be processed when updating existing values, so we send here & receive down below.
+		$new_session->multiple_values($associations);
+		
+		//$change->update($on_id, $db_field="id");
+		$change->update($on_id, $db_field="id");
+		
+		$thisMess = successANDfailed_messages($success="Your changes have been made successfully.", $img_err_mess="");
+		$new_session->message($thisMess);
+		
+		// ***	KEEPING LOG	***	??
+		$thisMem = $new_member->find_by_id($new_session->user_id, $field_name="id");
+		$file_name = "{$thisMem->id}.txt";
+		$content = "{$thisMem->full_name()} made changes to ";
+		$content .= "{$change->full_name()}'s account on ";
+		$content .= date("Y-m-d")." at ".date("h:ia");
+		$misceObjs->log_file($mode="a", $content, $directory="track", $file_name);
+		
+		$loc[] = "on_id={$on_id}";
+		$loc[] = "sm=true";
+		redirect_to(form_url($_SERVER['PHP_SELF'], $loc));
+	}
+	
+	
+	
+	
+<?php
+                                foreach($related_ids[0] as $relatedIDs){
+                                    $all_member = @$database->all_Queries(" select * from members where id={$relatedIDs} ");
+									//$new_member->findMultiple_by_id($relatedIDs, "label_id");
+                                    while($record = $database->get_selectedResults($all_member)){
+                                        $relation = $new_member->find_by_id($record['id'], "id");
+                                        if(!empty($relation->id)){
+                                            $loc = array();
+                                            $loc[] = "on_id={$relation->id}";
+                                            if(isset($_GET['new-user'])){
+                                                $loc[] = @"new-user=user";
+                                            }
+                                            echo "<a href=\"".form_url($_SERVER['PHP_SELF'], $loc)."\" class='dotted-link'>".$relation->full_name(array()).",</a>&nbsp;&nbsp;&nbsp;";
+                                        }
+                                    }
+                                }
+                            ?>

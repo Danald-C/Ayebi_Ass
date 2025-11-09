@@ -1,0 +1,100 @@
+@charset "utf-8";
+/* CSS Document */
+
+#all-attendance{
+	//height: 400px;
+	//border: 2px solid green;
+	}
+
+a#controls-btn{
+	display: block;
+	color: #33cc33;
+	padding: 15px;
+	text-decoration: none;
+	text-align: center;
+	border: 1px solid #fff;
+	}
+a#controls-btn:hover, a#controls-btn.selected{
+	border: 1px solid #33cc33;
+	}
+
+article#all-attendance ul#funcs-1{
+	display: none;
+	}
+
+ul#funcs-1,
+ul#funcs-2{
+	padding: 10px;
+	margin: 0 15px;
+	border: 1px solid #ccc;
+	}
+ul#funcs-1 li,
+ul#funcs-2 li{
+	//float: left;
+	display: inline-block;
+	border: 1px solid #ccc;
+	margin-right: 10px;
+	margin-bottom: 10px;
+	//border: 1px solid red;
+	}
+#all-attendance li#cat-content ul.each-att-mnth li:last-child a{
+	margin-right: 10px;
+	}
+
+#all-attendance li#cat-content li div#path-description{
+	display: inline-block;
+	margin-left: 15px;
+	}
+#all-attendance li#cat-content ul.each-att-mnth{
+	display: none;
+	//border: 1px solid red;
+	}
+#all-attendance #cat-content section:nth-child(2) ul#wrap-list{
+	margin: 0 auto;
+	padding: 10px;
+	}
+#all-attendance #cat-content section:nth-child(2) ul#wrap-list li{
+	float: left;
+	padding: 0 10px 10px 0;
+	}
+	
+#all-attendance li div.reg-page{
+	cursor: pointer;
+	}
+
+#all-attendance #show-attendance{
+	padding: 10px 0;
+	}
+#all-attendance #show-attendance div#attendance-members{
+	//width: 665px;
+	margin: 0 auto;
+	padding: 10px;
+	border: 1px groove #999;
+	//overflow: auto;
+	}
+#all-attendance #show-attendance div#attendance-members ul#wrap-list li,
+#all-attendance #show-attendance div#attendance-members ul#wrap-list li.user{
+	display: inline-block;
+	}
+	
+#all-attendance #bottom-funcs a{
+	float: left;
+	display: inline-block;
+	font-size: 1.2em;
+	margin-left: 30px;
+	padding: 10px 20px;
+	}
+#all-attendance #bottom-funcs a.r-page,
+#all-attendance #bottom-funcs a.print-view{
+	display: none;
+	}
+
+
+/*/////////////////////////////////////////////////*/
+#all-attendance #show-attendance div#attendance-members ul#wrap-list{
+	margin: 0;
+	}
+#all-attendance #show-attendance div#attendance-members ul#wrap-list li{
+	margin: 0 15px 10px 0;
+	cursor: pointer;
+	}

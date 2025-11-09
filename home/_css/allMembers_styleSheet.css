@@ -1,0 +1,57 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+#all-members div{
+	//width: 900px;
+	}
+
+/*The Arrow that shows for adding members to a group*/
+a#grp-prompt{
+	display: inline-block;
+	width: 80px;
+	height: 30px;
+	border: 1px solid #00802b;
+	background-image: url(../_systemImages/arrow_right_off.png);
+	background-repeat: no-repeat;
+	background-position: center;
+	//cursor: pointer;
+	//padding: 5px;
+	transition: .5s;
+	}
+a#grp-prompt.selected{
+	background-image: url(../_systemImages/arrow_right_on.png);
+	}
+#all-members ul.mem-controls-2{
+	padding: 10px;
+	margin: 0;
+	border: 1px solid #ccc;
+	}
+#all-members ul.mem-controls-2 li{
+	position: relative;
+	display: inline-block;
+	margin-right: 20px;
+	}
+#all-members ul.mem-controls-2:nth-child(4) #clear-tools-2{
+	display: none;
+	}
+	
+#all-members div#show_members{
+	height: 0px;
+	padding: 15px 0;
+	//overflow: hidden;
+	}
+#all-members div#show_members ul{
+	width: 645px;
+	margin: 0 auto;
+	padding: 10px;
+	border: 1px groove #999;
+	}
+#all-members div#show_members li{
+	//float: left;
+	display: inline-block;
+	margin: 0 15px 15px 0;
+	}
+#all-members div#show_members li:nth-child(4n+4){
+	margin-right: 0;
+	}

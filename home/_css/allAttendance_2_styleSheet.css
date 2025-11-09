@@ -1,0 +1,310 @@
+@charset "utf-8";
+/* CSS Document */
+
+article#all-attendance-2{
+	margin: 0 10px;
+	padding: 10px;
+	border: 1px groove #999;
+	}
+
+article#all-attendance-2 h3{
+	color: blue;
+	text-align: center;
+	border: 1px solid blue;
+	margin: 0;
+	cursor: pointer;
+	}
+article#all-attendance-2 h3:hover,
+article#all-attendance-2 h3.open{
+	background-color: blue;
+	color: #fff;
+	border: 1px solid blue;
+	transition: .5s;
+	}
+
+article#all-attendance-2 section#one{
+	display: none;
+	//height: 0;
+	margin-bottom: 20px;
+	border: 1px solid blue;
+	//overflow: hidden;
+	}
+article#all-attendance-2 section#one ul{
+	//background-color: orange;
+	padding: 10px;
+	}
+article#all-attendance-2 section#two{
+	display: none;
+	//height: 0;
+	margin-bottom: 20px;
+	border: 1px solid blue;
+	overflow: hidden;
+	}
+article#all-attendance-2 section#two ul#two{
+	padding: 10px;
+	}
+article#all-attendance-2 section#two ul#one{
+	//width: 440px;
+	//border: 2px solid brown;
+	margin: 15px;
+	overflow: auto;
+	white-space: nowrap;
+	}
+article#all-attendance-2 section#two div#one div#one{
+	//width: 310px;
+	}
+article#all-attendance-2 section#two div#one div#two{
+	background-color: lavender;
+	margin-left: 310px;
+	overflow: auto;
+	white-space: nowrap;
+	}
+article#all-attendance-2 section#two div#one div span{
+	display: inline-block;
+	border: 2px solid blue;
+	}
+article#all-attendance-2 section#two div#one div#two span.one{
+	//float: left;
+	//display: inline-block;
+	}
+article#all-attendance-2 section#two div#one div#two span.one ul.one li.one{
+	//float: left;
+	//width: 50px;
+	border: 1px solid #ccc;
+	}
+article#all-attendance-2 section#two li.one{
+	//float: left;
+	display: inline-block;
+	}
+article#all-attendance-2 section#two li.one div.one{
+	//float: left;
+	background-color: #33cc33;
+	color: #fff;
+	padding: 10px;
+	//margin: 0;
+	text-align: center;
+	//border: 2px solid red;
+	}
+article#all-attendance-2 section#two li.one div.two{
+	//margin: 0;
+	}
+article#all-attendance-2 section#two li.one div.two li.one{
+	//width: 100px;
+	padding: 10px;
+	margin-left: 5px;
+	border: 1px solid #ccc;
+	}
+article#all-attendance-2 section#two li.one div.two li.one:first-child{
+	margin-left: 0;
+	}
+article#all-attendance-2 section#two li.one div.two li.one div.two{
+	width: 180px;
+	}
+article#all-attendance-2 section#two li.one div.two li.one div.two li.one{
+	float: left;
+	//display: inline-block;
+	background-color: #ffffe6;
+	width: 30px;
+	margin: 0 8px 5px 0;
+	border: 1px solid #eee;
+	}
+article#all-attendance-2 section#two li.one div.two li.one div.two li.one:nth-child(3n+1){
+	margin-left: 0;
+	}
+article#all-attendance-2 section#four ul#general-info{
+	display: none;
+	background-color: #f2f2f2;
+	height: 0;
+	margin-bottom: 30px;
+	border: 2px solid yellow;
+	overflow: hidden;
+	}
+article#all-attendance-2 section#four{
+	height: 0;
+	//margin-bottom: 30px;
+	//border: 2px solid yellow;
+	}
+
+article#all-attendance-2 section#four ul#general-info,
+article#all-attendance-2 section#four div#att-links,
+article#all-attendance-2 section#four div#att-save-links{
+	padding: 10px;
+	border: 1px solid blue;
+	//overflow: hidden;
+	}
+article#all-attendance-2 section#four div#att-links a#two,
+article#all-attendance-2 section#four div#att-links a#three{
+	display: none;
+	}
+article#all-attendance-2 section#four div#att-save-links div span.link{
+	display: inline-block;
+	margin: 10px;
+	padding: 10px;
+	border: 1px solid #ccc;
+	cursor: pointer;
+	transition: .6s;
+	}
+article#all-attendance-2 section#four div#att-save-links div.two div.two ul li{
+	float: left;
+	margin-right: 10px;
+	padding: 10px;
+	border: 1px solid #fff;
+	cursor: pointer;
+	}
+article#all-attendance-2 section#four div#att-save-links div.two div.two ul li:hover,
+article#all-attendance-2 section#four div#att-save-links div.two div.two ul li.selected{
+	background-color: #eee;
+	border: 1px solid #ccc;
+	}
+article#all-attendance-2 section#four ul#general-info li{
+	background-color: #fff;
+	margin-bottom: 15px;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 10px;
+	}
+article#all-attendance-2 section#four ul#general-info li strong,
+article#all-attendance-2 section#four ul#general-info li p{
+	margin: 0;
+	}
+/* article#all-attendance-2 section#three div.att_first_row, */
+/* article#all-attendance-2 ul#wrap-list li.att_first_row, */
+article#all-attendance-2 section#four ul#wrap-list{
+	border: 1px solid blue;
+	overflow: auto;
+	white-space: nowrap;
+	padding: 10px;
+	}
+/* article#all-attendance-2 section#four ul#wrap-list li.att_body_rows */
+article#all-attendance-2 section#four ul#wrap-list li{
+	margin-bottom: 10px;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside{
+	display: inline-block; /* Do this for both divs */
+	height: 160px;
+	padding: 10px;
+	border: 1px solid #ccc;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.one, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.one,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one{
+	float: left; /* And float just the first div */
+	width: 300px;
+	background-color: #eee;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two{
+	//float: left;
+	//display: inline-block;
+	//background-color: red;
+	width: 0;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div{
+	float: left;
+	//display: inline-block;
+	//height: 140px;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info{
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one{
+	//float: left;
+	display: inline-block;
+	margin-right: 5px;
+	padding: 5px;
+	border: 1px solid #ccc;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info p{
+	font-size: .7em;
+	//color: #595959;
+	margin: 0;
+	text-align: center;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info span{
+	display: block;
+	background-color: #fff;
+	margin-top: 10px;
+	padding: 5px;
+	border: 1px solid #eee;
+	text-align: center;
+	cursor: pointer;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info span:hover{
+	background-color: #668cff;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one ul.one li.one, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one ul.one li.one,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one ul.one li.one{
+	width: 10px;
+	margin-right: 5px;
+	border: 1px solid #ccc;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one ul.one li.one, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one ul.one li.one,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one ul.one li.one{
+	float: left;
+	padding: 15px 18px;
+	background-color: #fff;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one ul.one li.one.tracked-att */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one ul.one li.one.tracked-att{
+	background-color: green;
+	color: #fff;
+	border: 1px solid green;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one ul.one li.one.tracked-att{
+	border: 1px solid green;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one p.one strong, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one p.one strong,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one p.one strong{
+	display: block;
+	background-color: #fff;
+	font-size: .5em;
+	padding: 5px;
+	border: 1px solid #ccc;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one strong.day:hover, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one strong.day:hover,
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one strong.day.selected */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one strong.day.selected{
+	background-color: #668cff;
+	color: #fff;
+	cursor: pointer;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one.selected, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one.selected,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.one.selected{
+	//background-color: #1a53ff;
+	background-color: #ffc266;
+	transition: 1s;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one.selected ul.one li.one:hover */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one.selected ul.one li.one:hover{
+	background-color: #ff9900;
+	cursor: pointer;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one ul.one li.one.activated */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one ul.one li.one.activated{
+	//background-color: #ff9900;
+	}
+
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info span.selected{
+	color: #fff;
+	}
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.one div.att_mem_info span.selected,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two.selected{
+	background-color: #668cff;
+	transition: 1s;
+	}
+/* article#all-attendance-2 section#three div.att_first_row div.two span.one ul.one li.one.activated, */
+article#all-attendance-2 ul#wrap-list li.att_first_row aside.two span.one ul.one li.one.activated,
+article#all-attendance-2 section#four ul#wrap-list li.att_body_rows aside.two span.column.intersection{
+	//background-color: #1a53ff;
+	background-color: #ff9900;
+	transition: 1s;
+	}

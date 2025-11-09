@@ -1,0 +1,434 @@
+@charset "utf-8";
+/* CSS Document */
+
+	
+/*Text fields*/
+.txt-fieldsLong{
+	padding: 10px;
+	width: 97%;
+	font-size: 17px;
+	border: 1px solid #aaaaaa;
+	}
+.txt-fieldsShort{
+	padding: 10px;
+	//width: 40%;
+	//width: 90%;
+	width: 300px;
+	font-size: 17px;
+	border: 1px solid #aaaaaa;
+	}
+textarea{
+	width: 95%;
+	height: 100px;
+	margin: 10px 0;
+	padding: 10px 15px;
+	background: #fff;
+	border: 1px solid #999;
+	border-radius: 7px;
+    outline:0;
+	}
+ul.suggested_lnames{
+	list-style: none;
+	margin: 10px 20px;
+	padding: 15px 0;
+	}
+ul.suggested_lnames li{
+	color: #000;
+	//width: 700px;
+	margin: 8px 0;
+	padding: 8px;
+	cursor: pointer;
+	transition: 0.4s ease-out;
+	}
+ul.suggested_lnames li:hover{
+	color: #C00;
+	}
+.txt-fieldsShort:nth-child(2){
+	margin-left: 20px;
+	}
+.txt-fieldsLong.invalid, div#modal-content-1 .txt-fieldsShort.invalid, .invalid{
+	background-color: #ffdddd;
+	}
+div#modal-content-1 input.specify{
+	display: none;
+	}
+div#modal-content-1 #validate_email.invalid-email{
+	color: red;
+	border: 1px solid red;
+	}
+div#modal-content-1 #validate_email.valid-email{
+	color: green;
+	border: 1px solid green;
+	}
+
+/*Labels with radio buttons or checkboxes*/
+label.radioLarge{
+	display: inline-block;
+	background: rgba(173, 190, 209, .3);
+	//margin-left: 50px;
+	margin: 0 0 10px 50px;
+	padding: 10px 20px;
+	border: 1px solid #999;
+	cursor: pointer;
+	transition: background 0.4s ease-out;
+	}
+label.radioLarge:hover{
+	background: rgba(173, 190, 209, 1);
+	}
+
+label.radioLarge-2{
+	display: inline-block;
+	background: rgba(173, 190, 209, .3);
+	//margin-left: 50px;
+	margin: 0 0 10px 50px;
+	padding: 10px 20px;
+	border: 1px solid #999;
+	cursor: pointer;
+	transition: background 0.4s ease-out;
+	}
+label.radioLarge-2:hover{
+	background: rgba(173, 190, 209, 1);
+	}
+	
+label.checkboxLarge{/*Apply to checkboxes*/
+	display: inline-block;
+	position: relative;
+	padding: 15px;
+	margin-left: 20px;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	}
+label.checkboxLarge:first-child{
+	margin-left: 0;
+	}
+label.checkboxLarge input{
+	position: absolute;
+	opacity: 0;
+	cursor: pointer;
+	height: 0;
+	width: 0;
+	}
+label.checkboxLarge span.pos_right{
+	top: 3px;
+	right: 0;
+	}
+label.checkboxLarge span.pos_norm{
+	top: 0;
+	left: 0;
+	}
+label.checkboxLarge span.pos_norm,
+label.checkboxLarge span.pos_right{
+	position: absolute;
+	height: 30px;
+	width: 30px;
+	//background: rgba(173, 190, 209, .3);
+	background: rgba(68, 68, 68, .5);
+	border: 2px groove #000;
+	transition: background 0.4s ease-out;
+	}
+label.checkboxLarge:hover input ~ span.pos_norm,
+label.checkboxLarge:hover input ~ span.pos_right{
+	//background-color: rgba(173, 190, 209, 1);
+	background: rgba(68, 68, 68, 1);
+	}
+label.checkboxLarge input:checked ~ span.pos_norm,
+label.checkboxLarge input:checked ~ span.pos_right{
+	//background: rgba(173, 190, 209, 1);
+	background: rgba(68, 68, 68, 1);
+	}
+span.pos_norm:after,
+span.pos_right:after{
+	content: "";
+	position: absolute;
+	display: none;
+	}
+.checkboxLarge input:checked ~ span.pos_norm:after,
+.checkboxLarge input:checked ~ span.pos_right:after{
+	display: block;
+	}
+.checkboxLarge span.pos_norm:after,
+.checkboxLarge span.pos_right:after{
+	left: 10px;
+	top: 5px;
+	width: 7px;
+	height: 12px;
+	border: solid white;
+	border-width: 0 4px 4px 0;
+	-webkit-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	transform: rotate(45deg);
+	}
+
+/*The over-all DIV containing the select & divs replacing the select*/
+div.selectOpt{
+	//float: left;
+	}
+div.selectOpt{
+	position: relative;
+	display: inline-block;
+	//width: 338px;
+	border: 1px solid #999;
+	}
+div.selectOpt select{
+	display: none;
+	//border: 1px solid red;
+	}
+/*The top most selected DIV, replacing the selected option.*/
+.select-selected{
+	position: relative;
+	background: rgba(173, 190, 209, 1);
+	}
+.select-selected:after{
+	position: absolute;
+	content: "";
+	top: 20px;
+	right: 15px;
+	width: 0;
+	height: 0;
+	border: 6px solid transparent;
+	border-color: #fff transparent transparent transparent;
+	}
+.select-selected.select-arrow-active:after{
+	border-color: transparent transparent #fff transparent;
+	top: 15px;
+	right: 15px;
+	}
+/*The individual DIVs replacing the individual options.*/
+.select-items div, .select-selected{
+	color: #000;
+	padding: 13px 18px;
+	/*A border on each of the DIVs replacing the individual options,*/
+	/*apply the border but without the color on all sides*/
+	border: 1px solid transparent;
+	/*decide which side to have a color.*/
+	border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+	cursor: pointer;
+	}
+/*The DIV container replacing the options list box*/
+.select-items{
+	position: absolute;
+	background: rgba(173, 190, 209, .3);
+	top: 100%;
+	left: 0;
+	right: 0;
+	//width: 336px;
+	border: 1px solid #999;
+	border-top: none;
+	transition: background 0.4s ease-out;
+	z-index: 99;
+	}
+.select-items:hover{
+	background: rgba(173, 190, 209, 1);
+	}
+.select-hide{
+	display: none;
+	}
+.select-items div:hover, .same-as-selected{
+	background-color: rgba(0, 0, 0, 0.1);
+	}
+
+.select-2-container select{
+	background-color: #fff;
+	font-size: 1.1em;
+	width: 200px;
+	padding: 10px;
+	border: 1px solid #ccc;
+	cursor: pointer;
+	}
+	
+div#modal-content-1 input[type=date]{
+	border: 1px solid #aaaaaa;
+	font-size: 17px;
+	margin-left: 50px;
+	padding: 10px;
+	}
+	
+	
+	
+
+label.sel-label{
+	background: rgba(173, 190, 209, 1);
+	}
+/*	***	Ordinary labels with unattached actions	***	*/
+label.sel-label-2{
+	background: rgba(173, 190, 209, 1);
+	}
+/*	&&&		LINK TABS	&&&		*/
+/*#ministries,
+#groups,
+#cells*/
+div#list-mode-submenu div{
+	display: none;
+	margin: 0 15px;
+	padding: 10px 20px;
+	border-bottom: 2px groove #7B798F;
+	}
+.link-tabs a{
+	display: inline-block;
+	color: #7B798F;
+	font: helvetica 1.1em;
+	margin: 0 15px 15px 0;
+	padding: 10px 15px;
+	text-decoration: none;
+	transition: .7s;
+	}
+.link-tabs a.sel-tab{
+	color: #fff !important;
+	background-color: #7B798F;
+	}
+	
+	
+label.file_appearance{
+	position: relative;
+	display: block;
+	float: left;
+	padding: 20px 0;
+	}
+label.file_appearance:after{
+	content: attr(title);
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	background: #fff;
+	color: #7B798F;
+	//height: 30px;
+	text-align: center;
+	border: 1px solid #7B798F;
+	transition: 0.4s ease-out;
+	}
+
+label.file_appearance:after,
+input[type=file]{
+	padding: 24px 0;
+	}
+label.file_appearance:hover:after{
+	color: #C00;
+	border: 1px solid #C00;
+	}
+div.file_btn{
+	position: relative;
+	float: left;
+	}
+label.file_appearance,
+label.file_appearance:after,
+label.file_appearance input[type=file],
+div.file_btn,
+div.file_btn .uploadPP_Submit,
+div.file_btn .uploadPP_SubmitBG{
+	width: 300px;
+	}
+div.file_btn .uploadPP_Submit{
+	position: absolute;
+	left: 0;
+	top: 0;
+	background: #fff; /* IE needs this */
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+	/* IE 8 */
+    filter: alpha(opacity=0); /* IE 5-7 */
+    opacity: 0;
+	color: transparent;
+	border: none;
+	outline: none;
+	height: 40px;
+	padding: 36px 0;
+	cursor: pointer;
+	z-index: 1;
+	}
+div.file_btn .uploadPP_SubmitBG{
+	display: block;
+	background: url(../_systemImages/images/Upload-Icon.png) no-repeat #C00;
+	background-size: 50px;
+	background-position: 30px 8px;
+	color: #fff;
+	padding: 25px 0;
+	text-align: center;
+	}
+label.file_appearance input[type=file]{
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: block;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 500;
+	}
+
+
+div.tab{
+	/*Allow JavaScript to control the display of each tab*/
+	display: none;
+	}
+
+div#bottom-controls{
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	}
+div#bottom-controls div{
+	//float: left;
+	width: 250px;
+	}
+div#bottom-controls div#form-steps{
+	display: inline-block;
+	float: left;
+	margin-top: 15px;
+	//margin: 15px 50px 0 0;
+	}
+/* style="display: inline-block; float: left; margin-left: 280px;"*/
+div#bottom-controls div#form-btn{
+	//display: inline-block;
+	float: right;
+	}
+div#form-btn span{
+	float: right;
+	display: inline-block;
+	margin-right: 10px;
+	}
+.nextBtn{
+	background-color: #4CAF50;
+	}
+.form-btn-2{
+	background-color: #ffe680;
+	}
+.nextBtn,
+.prevBtn,
+.form-btn-2{
+	color: #ffffff;
+	font: 1.2em 'Raleway', Arial, Helvetica, sans-serif;
+	padding: 10px 20px;
+	border: none;
+	cursor: pointer;
+	}
+.form-btn-2{
+	color: #b38f00;
+	}
+.nextBtn:hover,
+.form-btn-2:hover{
+	opacity: 0.8;
+	}
+.prevBtn{
+	background-color: #bbbbbb;
+	}
+span.step{
+	display: inline-block;
+	background-color: #bbbbbb;
+	width: 15px;
+	height: 15px;
+	margin: 0 2px;
+	border: none;
+	border-radius: 50%;
+	opacity: 0.5;
+	}
+
+/* .active & .finish has been applied in form_slider.js */
+span.step.active{
+	opacity: 1;
+	}
+span.step.finish{
+	background-color: #4CAF50;
+	}
